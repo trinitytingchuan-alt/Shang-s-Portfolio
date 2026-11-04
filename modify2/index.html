@@ -303,19 +303,9 @@
             </ol>
           </li>
 
-                    <li class="sidebar__nav-item sidebar__nav-group" data-group="rayneo">
-            <a class="sidebar__nav-link" href="#stage-rayneo" data-target="stage-rayneo" data-group="rayneo">
-              <span class="sidebar__nav-num">5</span><span>雷鸟 RayNeo · 需求发现</span>
-            </a>
-            <ol class="sidebar__nav-sub">
-              <li><a class="sidebar__nav-sub-link" href="#stage-rayneo" data-target="stage-rayneo" data-group="rayneo">TOP5 机会研判</a></li>
-              <li><a class="sidebar__nav-sub-link" href="#rn-prd-001" data-target="rn-prd-001" data-group="rayneo">PRD 示范 · AI拍摄翻译</a></li>
-            </ol>
-          </li>
-
-<li class="sidebar__nav-item sidebar__nav-group" data-group="project">
+          <li class="sidebar__nav-item sidebar__nav-group" data-group="project">
             <a class="sidebar__nav-link" href="#stage-project" data-target="stage-project" data-group="project">
-              <span class="sidebar__nav-num">6</span><span>独立项目</span>
+              <span class="sidebar__nav-num">5</span><span>独立项目</span>
             </a>
             <ol class="sidebar__nav-sub">
               <li><a class="sidebar__nav-sub-link" href="#w-strategy" data-target="w-strategy" data-group="project">战略规划 · 电网企业</a></li>
@@ -329,25 +319,25 @@
 
           <li class="sidebar__nav-item">
             <a class="sidebar__nav-link" href="#photography" data-target="photography">
-              <span class="sidebar__nav-num">7</span><span>摄影</span>
+              <span class="sidebar__nav-num">6</span><span>摄影</span>
             </a>
           </li>
 
           <li class="sidebar__nav-item">
             <a class="sidebar__nav-link" href="#interests" data-target="interests">
-              <span class="sidebar__nav-num">8</span><span>爱好</span>
+              <span class="sidebar__nav-num">7</span><span>爱好</span>
             </a>
           </li>
 
           <li class="sidebar__nav-item">
             <a class="sidebar__nav-link" href="#honors" data-target="honors">
-              <span class="sidebar__nav-num">9</span><span>荣誉</span>
+              <span class="sidebar__nav-num">8</span><span>荣誉</span>
             </a>
           </li>
 
           <li class="sidebar__nav-item">
             <a class="sidebar__nav-link" href="#contact" data-target="contact">
-              <span class="sidebar__nav-num">10</span><span>联系</span>
+              <span class="sidebar__nav-num">9</span><span>联系</span>
             </a>
           </li>
 
@@ -726,243 +716,11 @@
 
       </div>
 
-<!-- ============ Stage: 雷鸟 RayNeo · 智能眼镜需求发现 ============ -->
-      <div class="stage" id="stage-rayneo" style="background:linear-gradient(180deg, rgba(8,8,7,.92) 0%, rgba(10,9,7,.96) 100%);">
-        <header class="stage__header reveal">
-          <div class="stage__heading">
-            <span class="stage__num">5</span>
-            <div>
-              <h3 class="stage__title">雷鸟 RayNeo · 智能眼镜需求发现与 TOP5 机会研判</h3>
-              <div class="stage__meta">机会挖掘 · 需求建模 · 十维量化评分 · PRD 落地</div>
-            </div>
-          </div>
-          <div class="stage__intro">
-            <p>基于自研「新产品需求发现方法论」，对 RayNeo（雷鸟创新）AR 智能眼镜在 2025-09 — 2026-09 窗口内的市场声音做结构化挖掘：从竞品对标、相邻生态、用户创造三层来源采集 300+ 条信号，经十步筛选漏斗收敛至 6 个优先档，并输出 TOP5 需求的完整产品需求文档（PRD）。以下为 TOP5 概览、需求推导链路，以及首需求「AI 第一视角拍摄 + 实时翻译（升级补齐）」的 12 章 PRD 示范。</p>
-          </div>
-        </header>
-
-        <style>
-          .rn-wrap{max-width:900px;margin:0 auto;padding:10px 6px 46px;color:var(--color-fg-soft);font-family:var(--font-body);}
-          .rn-h4{font-family:var(--font-display);font-size:21px;font-weight:600;color:var(--color-accent);margin:46px 0 12px;letter-spacing:.01em;border-left:3px solid var(--color-accent);padding-left:12px;}
-          .rn-h4:first-child{margin-top:18px;}
-          .rn-h5{font-family:var(--font-display);font-size:15.5px;color:var(--color-fg);margin:20px 0 7px;font-weight:600;}
-          .rn-lead{font-size:14.5px;line-height:1.85;margin:0 0 12px;color:var(--color-fg-soft);}
-          .rn-note{font-size:12.5px;color:var(--color-muted);margin-top:10px;font-style:italic;}
-          .rn-table-wrap{overflow-x:auto;margin:14px 0;}
-          .rn-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px;}
-          .rn-table th,.rn-table td{border:1px solid var(--color-line);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.6;}
-          .rn-table th{background:rgba(200,178,107,.10);color:var(--color-accent-soft);font-weight:600;white-space:nowrap;}
-          .rn-table tr:nth-child(even) td{background:rgba(255,255,255,.02);}
-          .rn-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;}
-          .rn-kpi{border:1px solid var(--color-line);border-radius:8px;padding:14px;background:rgba(255,255,255,.02);}
-          .rn-kpi b{display:block;font-family:var(--font-display);font-size:23px;color:var(--color-accent);line-height:1.2;}
-          .rn-kpi span{font-size:11.5px;color:var(--color-muted);}
-          .rn-flow{counter-reset:step;list-style:none;padding:0;margin:14px 0;}
-          .rn-flow li{position:relative;padding:9px 12px 9px 46px;border-left:1px solid var(--color-line);margin-left:14px;font-size:13.5px;line-height:1.7;}
-          .rn-flow li::before{counter-increment:step;content:counter(step);position:absolute;left:-14px;top:7px;width:28px;height:28px;border-radius:50%;background:var(--color-accent-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:var(--font-display);}
-          .rn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0;}
-          .rn-card{border:1px solid var(--color-line);border-radius:8px;padding:14px;background:rgba(255,255,255,.02);}
-          .rn-card h6{margin:0 0 6px;font-size:13.5px;color:var(--color-accent-soft);font-family:var(--font-display);}
-          .rn-card p{margin:0;font-size:12.8px;line-height:1.7;color:var(--color-fg-soft);}
-          .rn-list{margin:8px 0;padding-left:20px;font-size:13px;line-height:1.85;}
-          .rn-list li{margin:3px 0;}
-          .rn-chapter{border:1px solid var(--color-line-soft);border-radius:10px;padding:15px 18px;margin:14px 0;background:rgba(255,255,255,.015);}
-          .rn-chapter__no{font-family:var(--font-display);color:var(--color-accent);font-size:12.5px;letter-spacing:.08em;}
-          .rn-chapter__title{font-family:var(--font-display);font-size:15.5px;color:var(--color-fg);margin:2px 0 7px;font-weight:600;}
-          .rn-fr{border:1px solid var(--color-line);border-left:3px solid var(--color-accent);border-radius:6px;padding:12px 14px;margin:10px 0;background:rgba(200,178,107,.04);}
-          .rn-fr b{color:var(--color-accent-soft);}
-          .rn-fr .rn-fr-row{font-size:12.5px;line-height:1.75;margin:4px 0;}
-          .rn-pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:4px;background:rgba(200,178,107,.14);color:var(--color-accent-soft);margin-right:5px;}
-          .rn-tbd{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;border:1px solid var(--color-line);color:var(--color-muted);margin-left:4px;}
-          @media(max-width:760px){.rn-kpis{grid-template-columns:repeat(2,1fr);}.rn-grid2{grid-template-columns:1fr;}}
-        </style>
-
-        <div class="rn-wrap">
-
-          <h4 class="rn-h4">一、TOP5 需求概览（优先档）</h4>
-          <p class="rn-lead">十维加权综合分满分 100，优先档阈值 &gt; 90（每期固定 6 个名额）。本批 TOP5 均跨越阈值进入优先档，以下按方法论优先级排序，类型与优势维度来自十维评分结果。</p>
-          <div class="rn-table-wrap">
-            <table class="rn-table">
-              <thead>
-                <tr><th>排名</th><th>需求</th><th>类型</th><th>关键优势维度</th><th>状态</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>AI 第一视角拍摄 + 实时翻译（升级补齐）</td><td>体验 / 能力升级</td><td>体验潜力 · 痛点强度</td><td>优先档</td></tr>
-                <tr><td>2</td><td>全天候续航外挂电池模组</td><td>硬件补齐</td><td>技术可行 · 单位经济</td><td>优先档</td></tr>
-                <tr><td>3</td><td>安卓应用生态 / RayNeo VM（开放平台）</td><td>生态平台</td><td>战略契合 · 竞争壁垒</td><td>优先档</td></tr>
-                <tr><td>4</td><td>轻量化舒适佩戴（铰链 / 磁吸 / 材质）</td><td>体验升级</td><td>体验潜力 · 执行风险</td><td>优先档</td></tr>
-                <tr><td>5</td><td>眼镜 × 车机座舱（Face ID 个性化 + 平视 AR 导航）</td><td>跨界生态</td><td>趋势增长 · 生态推力</td><td>优先档</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="rn-note">说明：综合分来自十维加权模型（市场机会 15 / 痛点强度 15 / 趋势增长 10 / 技术可行 9 / 竞争壁垒 9 / 单位经济 9 / 战略契合 5 / 体验潜力 8 / 执行风险 5 / 创新程度 15）。具体分值随每期信号与专家评分浮动，本展示以方法论优先级与维度优势呈现，避免编造静态分数。</p>
-
-          <h4 class="rn-h4">二、需求推导链路（从信号到 TOP5）</h4>
-          <p class="rn-lead">需求不是拍脑袋产生，而是由一套可复核的漏斗逐层收敛。各步骤均设有明确通过条件与不通过去向，示意数量体现筛选强度。</p>
-          <ol class="rn-flow">
-            <li><b>信号采集</b>：竞品对标、相邻生态、用户创造三层来源采集，12 个月窗口内可溯源信号 → 300 条</li>
-            <li><b>信号归并</b>：去重合并、溯源首发方、标注成熟度与相关性 → 120 个</li>
-            <li><b>迁移三问</b>：矛盾同构、承接条件、用户代价，三问全过 → 60 个（不过进观察池）</li>
-            <li><b>场景锚定</b>：绑定具体用户场景与痛点，须有用户原声 → 45 个</li>
-            <li><b>成熟度过滤</b>：M0 淘汰、M4 不作创新、M1 须附迁移路径 → 32 个</li>
-            <li><b>机会窗口四维</b>：新颖度、场景强度、可实现度、生态推力同时成立 → 18 个</li>
-            <li><b>多源验证</b>：市场 / 竞品 / 行业 / 生态 / 用户五类来源交叉，≥2 独立来源 → 12 个</li>
-            <li><b>误判排除</b>：竞品平移、热词包装、场景错位、单源立项等六类误判逐条排除 → 9 个</li>
-            <li><b>专家评审</b>：产品 / 市场投资 / 用户 / 硬件 / 创新五角色按十维加权打分</li>
-            <li><b>阈值收敛</b>：综合分 &gt; 90 进优先档（固定 6 个）→ 本批 TOP5 落地</li>
-          </ol>
-
-          <h4 class="rn-h4" id="rn-prd-001">三、需求分析示范 · AI 第一视角拍摄 + 实时翻译（升级补齐）</h4>
-          <p class="rn-lead">以下按硬件大厂 3C 产品 PRD 的 12 章标准框架，对优先级第 1 的需求做完整需求分析。量化指标均标注依据，缺失数据以「待确认」明示，不臆造参数。</p>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">01 · 执行摘要</div>
-            <div class="rn-chapter__title">Executive Summary</div>
-            <p class="rn-lead" style="margin-bottom:6px;"><b>产品背景</b>：洛图科技数据显示，2025 年中国 AR 眼镜销量 48.9 万台，同比 +83.2%，雷鸟连续四年线上份额第一；品类进入「能力补齐 + 体验打磨」阶段。<b>产品概述</b>：在现有 RayNeo 眼镜摄像头与翻译能力基础上，补齐第一视角拍摄的稳定性与实时翻译的覆盖度、准确率、离线可用性。<b>核心价值</b>：让用户在旅行、会议、跨语言社交中"所见即所译、所拍即所得"。<b>需求摘要</b>：本期最关键的两项体验升级，直接决定海外主力客群（跨境旅行 / 内容创作者）的购买转化。</p>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">02 · 产品定位与目标</div>
-            <div class="rn-chapter__title">Positioning &amp; Goals</div>
-            <div class="rn-grid2">
-              <div class="rn-card"><h6>目标用户</h6><p>跨境旅行者、海外内容创作者（第一视角 Vlog）、跨语言会议/社交用户；听障人群的实时字幕辅助作为延伸场景。</p></div>
-              <div class="rn-card"><h6>用户需求与痛点</h6><p>现有翻译延迟高、离线不可用；第一视角拍摄易抖、易中断、画质不稳，创作者需外接设备。</p></div>
-              <div class="rn-card"><h6>价值主张</h6><p>相比手机翻译 App 与运动相机，眼镜形态实现"解放双手 + 视线即画面 + 低延迟翻译"，体验代差明显。</p></div>
-              <div class="rn-card"><h6>产品范围与边界</h6><p>本期包含：第一视角拍摄稳定性、实时翻译扩语言/降延迟/离线包。<b>不包含</b>：多语言离线全量模型、企业级会议管理系统、医疗/法律专业翻译认证。</p></div>
-            </div>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">03 · 市场与竞品分析</div>
-            <div class="rn-chapter__title">Market &amp; Competitive</div>
-            <div class="rn-grid2">
-              <div class="rn-card"><h6>市场背景</h6><p>AR 眼镜年增 80%+，海外是核心增长极；翻译与拍摄是用户提及率最高的两类刚需能力。</p></div>
-              <div class="rn-card"><h6>竞品对照</h6><p>XREAL、Rokid、INMO 侧重显示与影音；Meta / 谷歌在翻译模型领先但无眼镜形态落地；雷鸟具备端侧摄像 + 显示一体能力。</p></div>
-              <div class="rn-card"><h6>竞品差异与机会</h6><p>竞品多将翻译作为附属功能、准确率与离线能力弱；第一视角拍摄缺乏与 AR 显示的联动。</p></div>
-              <div class="rn-card"><h6>产品竞争优势</h6><p>以"眼镜端侧采集 + 手机/云端翻译 + AR 即时叠加字幕"闭环，形成翻译体验与拍摄便捷度的双差异化。</p></div>
-            </div>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">04 · 产品整体方案</div>
-            <div class="rn-chapter__title">Overall Solution</div>
-            <p class="rn-lead" style="margin-bottom:6px;"><b>产品概念</b>：以"拍摄即记录、对话即翻译"为内核，把眼镜变成随身第一视角相机与跨语言沟通终端。<b>产品形态</b>：AR 眼镜本体 + 手机 App + 云端翻译服务。<b>产品架构</b>：眼镜端（采集/预览/轻量推理）→ 手机 App（中转/控制）→ 云端（大模型翻译/存储）；端侧保留轻量翻译兜底。<b>功能框架</b>：拍摄引擎、翻译引擎、AR 字幕叠加、相册/分享、设置。<b>使用流程</b>：唤醒 → 选择模式（拍摄/翻译）→ 实时预览与叠加 → 结束存储/分享。</p>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">05 · 用户场景与需求分析</div>
-            <div class="rn-chapter__title">Scenarios &amp; Requirements</div>
-            <div class="rn-grid2">
-              <div class="rn-card"><h6>核心使用场景</h6><p>① 海外旅行街拍 + 路牌/菜单即时翻译；② 跨国会议/社交实时字幕；③ 听障者对话字幕辅助；④ 创作者第一视角 Vlog 直出。</p></div>
-              <div class="rn-card"><h6>用户旅程</h6><p>出发前装离线包 → 到店/路上唤醒 → 实时翻译或拍摄 → 预览校对 → 一键分享/留存 → 复盘剪辑。</p></div>
-            </div>
-            <ul class="rn-list">
-              <li><span class="rn-pill">P0</span>实时翻译准确率（主流语种）≥ 95%，端到端延迟 ≤ 1.5s<span class="rn-tbd">待确认阈值</span></li>
-              <li><span class="rn-pill">P0</span>第一视角拍摄防抖达标、最低 1080p/30fps 稳定输出<span class="rn-tbd">待确认</span></li>
-              <li><span class="rn-pill">P1</span>离线翻译包覆盖TOP 5 旅行语种，体积可控<span class="rn-tbd">待确认</span></li>
-              <li><span class="rn-pill">P2</span>AR 字幕位置自适应、可隐藏；创作者直出模板</li>
-            </ul>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">06 · 功能需求设计</div>
-            <div class="rn-chapter__title">Functional Requirements</div>
-            <p class="rn-lead" style="margin-bottom:6px;"><b>核心功能</b>：第一视角拍摄（防抖/夜景/直出）、实时翻译（语音→文字+语音合成字幕）。<b>辅助功能</b>：离线翻译包、字幕样式、相册智能分类、一键多平台分享。<b>功能逻辑</b>：唤醒即采集→本地轻量推理/云端大模型→结果回传叠加→存储。<b>交互设计</b>：镜腿触控/语音唤醒切换模式，App 内调节语言与字幕。<b>异常与边界</b>：断网降级端侧模型、低电量暂停高耗拍摄、翻译失败给出重试与原语言回显。</p>
-            <div class="rn-fr">
-              <b>功能需求卡片 · FR-001 实时翻译（P0）</b>
-              <div class="rn-fr-row"><b>需求 ID</b>：FR-001 ｜ <b>需求来源</b>：用户需求 / 市场机会</div>
-              <div class="rn-fr-row"><b>功能描述</b>：用户说话或面对外语内容时，眼镜实时输出译文文字（AR 叠加）与语音播报。</div>
-              <div class="rn-fr-row"><b>目标用户</b>：跨境旅行者、跨语言会议/社交用户 ｜ <b>使用场景</b>：面对面交谈、路牌/菜单识别</div>
-              <div class="rn-fr-row"><b>前置条件</b>：网络可达或已装载离线包；麦克风权限开启</div>
-              <div class="rn-fr-row"><b>功能逻辑</b>：端侧 VAD 检测语音 → 编码上传/本地推理 → 翻译模型 → 字幕叠加 + TTS</div>
-              <div class="rn-fr-row"><b>交互流程</b>：语音"翻译"唤醒 → 听取 → 镜片显示译文 → 可选播报</div>
-              <div class="rn-fr-row"><b>异常处理</b>：断网降级端侧模型；超时回显原文并提示重试</div>
-              <div class="rn-fr-row"><b>优先级</b>：P0 ｜ <b>验收标准</b>：主流语种准确率 ≥ 95%、端到端 ≤ 1.5s<span class="rn-tbd">待确认</span></div>
-            </div>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">07 · 硬件与系统需求</div>
-            <div class="rn-chapter__title">Hardware &amp; System</div>
-            <ul class="rn-list">
-              <li><b>硬件需求</b>：广角前摄（防抖模组）、双麦波束成形、端侧 NPU 算力支撑轻量翻译、续航需覆盖连续拍摄/翻译场景。</li>
-              <li><b>结构与外观</b>：前摄开孔与配重平衡，不破坏佩戴重心；触控区贴合镜腿人机。</li>
-              <li><b>软件与固件</b>：设备控制、OTA 升级翻译模型与拍摄算法、设备状态管理。</li>
-              <li><b>App 与云端</b>：蓝牙低延迟回传、账号云同步字幕与素材、云端大模型翻译服务。</li>
-              <li><b>AI 与算法</b>：端侧轻量翻译模型（兜底）、云端大模型翻译、第一视角防抖与画质增强。</li>
-              <li><b>系统协同</b>：眼镜采集 → App 中转 → 云端推理 → 回传叠加，链路时延与失败重试策略明确。</li>
-            </ul>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">08 · 产品性能与技术规格</div>
-            <div class="rn-chapter__title">Performance &amp; Specs</div>
-            <div class="rn-table-wrap">
-              <table class="rn-table">
-                <thead><tr><th>指标</th><th>目标值</th><th>依据 / 状态</th></tr></thead>
-                <tbody>
-                  <tr><td>翻译准确率（主流语种）</td><td>≥ 95%</td><td>行业对标 + 用户可接受下限<span class="rn-tbd">待确认</span></td></tr>
-                  <tr><td>端到端翻译延迟</td><td>≤ 1.5 s</td><td>体验临界值<span class="rn-tbd">待确认</span></td></tr>
-                  <tr><td>拍摄规格</td><td>≥ 1080p / 30fps 稳定</td><td>创作者基础要求<span class="rn-tbd">待确认</span></td></tr>
-                  <tr><td>连续使用时长</td><td>拍摄+翻译并发 ≥ X h</td><td>受电池约束<span class="rn-tbd">待确认</span></td></tr>
-                  <tr><td>离线包体积</td><td>TOP5 语种 ≤ X GB</td><td>存储与下载体验权衡<span class="rn-tbd">待确认</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="rn-note">所有量化指标须有依据；缺失数据（标"待确认"）应在立项前由研发/测试补齐，禁止以估算值直接写入规格。</p>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">09 · 设计与体验要求</div>
-            <div class="rn-chapter__title">Design &amp; Experience</div>
-            <div class="rn-grid2">
-              <div class="rn-card"><h6>工业 / 交互</h6><p>字幕叠加位置避让主视野，可一键隐藏；镜腿触控区分"拍摄/翻译"模式，避免误触。</p></div>
-              <div class="rn-card"><h6>人机 / 约束</h6><p>长时间佩戴下翻译播报音量不过度外放；拍摄指示灯明确告知被拍摄方，满足隐私礼仪。</p></div>
-            </div>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">10 · 商业与产品约束</div>
-            <div class="rn-chapter__title">Commercial &amp; Constraints</div>
-            <ul class="rn-list">
-              <li><b>目标成本 / 定价</b>：能力升级尽量复用现有 BOM，避免推高整机售价，保障海外性价比心智<span class="rn-tbd">待确认</span>。</li>
-<li><b>供应链约束</b>：广角防抖模组与 NPU 算力须有可采购路径，避免被单器件卡脖子。</li>
-              <li><b>合规与认证</b>：相机隐私（录制指示灯/合规地区限制）、无线认证（各国 SRRC/FCC/CE）、翻译数据跨境（GDPR 等）。</li>
-              <li><b>资源约束</b>：端侧模型压缩与云端推理成本需在研发预算内。</li>
-            </ul>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">11 · 项目计划与交付</div>
-            <div class="rn-chapter__title">Plan &amp; Delivery</div>
-            <div class="rn-grid2">
-              <div class="rn-card"><h6>阶段与里程碑</h6><p>需求冻结 → 设计冻结（拍摄/翻译算法）→ 样机 → 翻译准确率/拍摄测试 → 量产。翻译准确率与拍摄稳定性为关键里程碑门。</p></div>
-              <div class="rn-card"><h6>协作与版本</h6><p>产品 + 算法 + 电子 + 结构 + 测试；MVP 先上线在线翻译，首发版本补齐离线包与拍摄防抖，后续版本做创作者模板。</p></div>
-            </div>
-            <p class="rn-lead" style="margin:8px 0 0;"><b>交付物</b>：本 PRD、原型、规格书、测试用例、验收报告。</p>
-          </div>
-
-          <div class="rn-chapter">
-            <div class="rn-chapter__no">12 · 验收标准与风险管理</div>
-            <div class="rn-chapter__title">Acceptance &amp; Risk</div>
-            <ul class="rn-list">
-              <li><b>功能验收</b>：FR-001 等核心功能按验收标准逐条通过。</li>
-              <li><b>性能验收</b>：翻译准确率、延迟、拍摄规格达 08 章指标（待确认值锁定后执行）。</li>
-              <li><b>测试要求</b>：多语种、弱网/断网降级、低电量、长时间佩戴温升与舒适度专项。</li>
-              <li><b>风险登记</b>：① 端侧模型准确率不达标；② 防抖/画质受器件限制；③ 隐私合规地区限制拍摄；④ 翻译数据跨境合规。</li>
-              <li><b>待确认事项</b>：定量指标阈值、离线包语种与体积、目标成本上限、各国合规清单。</li>
-            </ul>
-          </div>
-
-          <p class="rn-note">本示范为方法论产出的 TOP5 需求之一，完整内容（含其余 4 项需求与证据来源）见 RayNeo 需求图谱与机会研判报告。</p>
-        </div>
-      </div>
-
-            <!-- ============ Stage: 独立项目 ============ -->
+      <!-- ============ Stage: 独立项目 ============ -->
       <div class="stage" id="stage-project">
         <header class="stage__header reveal">
           <div class="stage__heading">
-            <span class="stage__num">6</span>
+            <span class="stage__num">5</span>
             <div>
               <h3 class="stage__title">独立项目</h3>
               <div class="stage__meta">战略规划 · 行业研究 · 股票产品设计 · 数据分析 · 机器学习 · 工具开发</div>
@@ -1141,7 +899,7 @@
     <!-- ============================== PHOTOGRAPHY ============================== -->
     <section class="section section--photography" id="photography">
       <header class="section__header">
-        <span class="section__num--display" style="font-size:clamp(38px,4.5vw,52px) !important;">7</span>
+        <span class="section__num--display" style="font-size:clamp(38px,4.5vw,52px) !important;">6</span>
         <h2 class="section__title">摄影</h2>
         <span class="section__title-en">Photography</span>
       </header>
@@ -1213,7 +971,7 @@
     <!-- ============================== INTERESTS ============================== -->
     <section class="section" id="interests">
       <header class="section__header">
-        <span class="section__num">8</span>
+        <span class="section__num">7</span>
         <h2 class="section__title">爱好</h2>
         <span class="section__title-en">Interests</span>
       </header>
@@ -1245,7 +1003,7 @@
     <!-- ============================== HONORS ============================== -->
     <section class="section" id="honors">
       <header class="section__header">
-        <span class="section__num">9</span>
+        <span class="section__num">8</span>
         <h2 class="section__title">竞赛与荣誉</h2>
         <span class="section__title-en">Honors &amp; Awards</span>
       </header>
@@ -1299,7 +1057,7 @@
     <!-- ============================== CONTACT ============================== -->
     <section class="contact" id="contact">
       <header class="section__header section__header--dark">
-        <span class="section__num">10</span>
+        <span class="section__num">9</span>
         <h2 class="section__title">联系我</h2>
         <span class="section__title-en">Get in Touch</span>
       </header>
