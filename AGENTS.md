@@ -96,6 +96,21 @@
 
 ---
 
+## 4.5 发布前性能门禁（摄影背景图 · 永久规则）
+
+`modify2/index.html` / `portfolio/index.html` 用摄影图做区块背景，曾因背景图导致公网首屏 load 24 秒。以下为永久硬约束，每次发布公网前必须逐条核对：
+
+1. **背景图只用轻量专用版**：CSS `background-image` 只能引用 `assets/photo/bg/` 下的轻量图，由 `tools/optimize_bg.py` 生成（缩到 1400px、轻模糊、q52）。原图只用于 `<img>` 展示位，禁止直接当 CSS 背景。新增背景图先跑该工具。
+2. **禁止 `background-attachment: fixed`**：视差背景使滚动每帧重绘全屏大图，是卡顿主因。`position: fixed` 布局不受此限。
+3. **所有 `<img>` 必须带 `loading`**：非首屏图一律 `loading="lazy"`，禁止遗漏。
+4. **首屏 hero 背景加 preload**：`<link rel="preload" as="image" ... fetchpriority="high">`，保证 LCP。
+5. **非首屏 section 背景走 IO 懒加载**：CSS 用 `var(--lbg, none)` 占位，URL 存 JS 数组，由 `</body>` 前的脚本用 IntersectionObserver + scroll 兜底注入。脚本必须放 body 末尾（放前面时后段 section DOM 未就绪，`querySelector` 返回 null，背景永远空白）；兜底计时必须 ≥12s（3.5s 会在首屏 load 前注入全部背景拖慢 load）。
+6. **发布前实测**：Chrome 模拟 Fast 3G 测 load/FCP，验收线 load ≤5s、FCP ≤1.5s，并滚动到底确认每个区块背景都注入、0 JS 错误。
+
+> 达标基线（commit `8a59ca9`）：load 4.16s、FCP 1.4s、首屏 2 图 255KB、9 区块背景 100% 注入。改动后若指标回退，按上述 6 条逐项排查，不要靠加兜底计时掩盖。
+
+---
+
 ## 5. 干扰文件清理清单
 
 项目根目录的临时/遗留文件，**不应纳入版本库、不应被 AI 当作规范来源**：
