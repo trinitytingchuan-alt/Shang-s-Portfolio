@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Italiana&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Italiana&display=swap" /></noscript>
+<link rel="preload" as="image" href="assets/photo/bg/DJI_0026-编辑.jpg" fetchpriority="high" />
 <link rel="stylesheet" href="css/style.css?v=20260827a" />
 <style>
   /* 合并「简介 + 核心能力」为本页统一区块（仅作用于本页，不改 style.css，便于还原当前版本）：
@@ -66,7 +67,6 @@
       linear-gradient(180deg, rgba(255,243,220,.055) 0%, rgba(255,243,220,0) 26%),
       linear-gradient(115deg, rgba(200,178,107,.035) 0%, rgba(122,150,172,.02) 100%),
       linear-gradient(180deg, #171310 0%, #12100c 40%, #100e0b 74%, #13110d 100%);
-    background-attachment:fixed;
   }
   /* 四周暗角：加深画面纵深，只压边缘、不产生亮斑 */
   body::before{
@@ -85,30 +85,30 @@
   .section,.works,.section--photography,#about,#interests,#honors,.contact{position:relative;isolation:isolate;overflow:hidden;}
   #about{background:
     linear-gradient(180deg, rgba(12,10,8,.88) 0%, rgba(12,10,8,.80) 100%),
-    url('assets/photo/DSC04912.jpg') center/cover fixed;}
+    var(--lbg,none) center/cover;}
   /* 作品集容器：不再用独立的「第 5 张图」单独铺底（会露出几厘米窄条）。
      直接延展首段 Anker 的背景图向上铺满标题区，与 #stage-anker 同源无缝衔接；
      末段 stage-project 自然延伸到分区底部（padding-bottom:0），不再有独立窄条。 */
   .works{background:
     linear-gradient(180deg, rgba(10,9,8,.90) 0%, rgba(10,9,8,.86) 100%),
-    url('assets/photo/微信图片_20260805194602_31_5.jpg') center/cover fixed;
+    var(--lbg,none) center/cover;
     padding-bottom:0;}
   /* 工作分区 3-6：各自一张实拍 + fixed 视差，取景位各异、色调递进 */
   #stage-anker{background:
     linear-gradient(180deg, rgba(7,7,6,.80) 0%, rgba(7,7,6,.88) 100%),
-    url('assets/photo/微信图片_20260805194602_31_5.jpg') 30% center/cover fixed;}
+    var(--lbg,none) 30% center/cover;}
   #stage-kuaishou{background:
     linear-gradient(180deg, rgba(8,8,6,.82) 0%, rgba(8,8,6,.90) 100%),
-    url('assets/photo/微信图片_20260805194602_22_5.jpg') 40% center/cover fixed;}
+    var(--lbg,none) 40% center/cover;}
   #stage-ai{background:
     linear-gradient(180deg, rgba(8,8,6,.82) 0%, rgba(8,8,6,.90) 100%),
-    url('assets/photo/DSC07551.jpg') 35% center/cover fixed;}
+    var(--lbg,none) 35% center/cover;}
   #stage-bgy{background:
     linear-gradient(180deg, rgba(7,8,9,.84) 0%, rgba(7,8,9,.90) 100%),
-    url('assets/photo/DSC04718.jpg') center 35%/cover fixed;}
+    var(--lbg,none) center 35%/cover;}
   #stage-project{background:
     linear-gradient(180deg, rgba(7,7,6,.84) 0%, rgba(7,7,6,.90) 100%),
-    url('assets/photo/DSC04238.jpg') center 55%/cover fixed;}
+    var(--lbg,none) center 55%/cover;}
   /* 摄影区：网格本身即照片墙，背景不再用照片（避免与网格内展示图重复）。
      改为「暖炭灰底 + 精致毛玻璃衬板」：暖调不纯黑，玻璃衬板把照片墙托起来。 */
   .section--photography{background:
@@ -124,10 +124,10 @@
   }
   #interests{background:
     linear-gradient(180deg, rgba(8,9,7,.85) 0%, rgba(8,9,7,.76) 100%),
-    url('assets/photo/photo_doc_2.jpg') center/cover fixed;}
+    var(--lbg,none) center/cover;}
   #honors{background:
     linear-gradient(180deg, rgba(12,8,7,.87) 0%, rgba(12,8,7,.78) 100%),
-    url('assets/photo/photo_doc_1.jpg') center/cover fixed;}
+    var(--lbg,none) center/cover;}
   /* 联系区：文字密集，回归纯渐变底（照片让给其他区块），保持暖调不死黑 */
   .contact{background:
     linear-gradient(130deg, rgba(255,244,222,.06) 0%, rgba(255,244,222,0) 45%),
@@ -201,7 +201,7 @@
 
   /* HERO：整图背景 + 电影式入场 */
   .hero{position:relative;overflow:hidden;isolation:isolate;}
-  .hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,7,6,.05),rgba(7,7,6,.45)),url('assets/photo/DJI_0026-编辑.jpg') center/cover;filter:saturate(.95) contrast(1.02);transform:scale(1.05);animation:hero-cover 1.9s cubic-bezier(.76,0,.24,1) both,hero-breathe 16s ease-in-out 2s infinite alternate;}
+  .hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,7,6,.05),rgba(7,7,6,.45)),url('assets/photo/bg/DJI_0026-编辑.jpg') center/cover;filter:saturate(.95) contrast(1.02);transform:scale(1.05);animation:hero-cover 1.9s cubic-bezier(.76,0,.24,1) both,hero-breathe 16s ease-in-out 2s infinite alternate;}
   .hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,5,4,.45) 0%,rgba(4,5,4,.08) 55%,rgba(4,5,4,.30) 100%),linear-gradient(180deg,rgba(4,5,4,.02),rgba(4,5,4,.55));}
   .hero>*{position:relative;z-index:2;}
   .hero__title{text-shadow:0 2px 30px rgba(0,0,0,.55);}
@@ -509,7 +509,7 @@
       </div>
 
       <figure class="hero__portrait" id="heroPortrait" role="button" tabindex="0" aria-label="点击切换个人照片">
-        <img src="assets/photo/me/303153c2fe8ff5c9ba67d9c2846c5160.jpg" alt="镜头外的我" />
+        <img loading="lazy" src="assets/photo/me/303153c2fe8ff5c9ba67d9c2846c5160.jpg" alt="镜头外的我" />
         <span class="hero__portrait-hint" id="heroPortraitHint">1 / 3</span>
       </figure>
     </section>
@@ -718,7 +718,7 @@
           </div>
 
           <figure class="work__hero" data-modal="assets/ks/ks_c_abtest_p1.jpg" data-alt="C 端策略优化" data-group="ks-c">
-            <img src="assets/ks/ks_c_abtest_p1.jpg" alt="C 端策略优化" />
+            <img loading="lazy" src="assets/ks/ks_c_abtest_p1.jpg" alt="C 端策略优化" />
             <span class="work__zoom">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg>
               点击查看
@@ -735,7 +735,7 @@
           </div>
 
           <figure class="work__hero" data-modal="assets/ks/ks_b_review_p1.jpg" data-alt="B 端客户复盘及运营优化" data-group="ks-b">
-            <img src="assets/ks/ks_b_review_p1.jpg" alt="B 端客户复盘及运营优化" />
+            <img loading="lazy" src="assets/ks/ks_b_review_p1.jpg" alt="B 端客户复盘及运营优化" />
             <span class="work__zoom">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg>
               点击查看
@@ -745,10 +745,10 @@
           <div class="page-strip">
             <div class="page-strip__label">客户投放复盘及运营优化 · 4 页</div>
             <div class="page-strip__grid">
-              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p1.jpg" data-alt="B 端复盘 · 页面 1" data-group="ks-b"><img src="assets/ks/ks_b_review_p1.jpg" alt="B 端复盘 p1" /><span class="page-strip__num">1</span></div>
-              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p2.jpg" data-alt="B 端复盘 · 页面 2" data-group="ks-b"><img src="assets/ks/ks_b_review_p2.jpg" alt="B 端复盘 p2" /><span class="page-strip__num">2</span></div>
-              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p3.jpg" data-alt="B 端复盘 · 页面 3" data-group="ks-b"><img src="assets/ks/ks_b_review_p3.jpg" alt="B 端复盘 p3" /><span class="page-strip__num">3</span></div>
-              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p4.png" data-alt="B 端复盘 · 页面 4" data-group="ks-b"><img src="assets/ks/ks_b_review_p4.png" alt="B 端复盘 p4" /><span class="page-strip__num">4</span></div>
+              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p1.jpg" data-alt="B 端复盘 · 页面 1" data-group="ks-b"><img loading="lazy" src="assets/ks/ks_b_review_p1.jpg" alt="B 端复盘 p1" /><span class="page-strip__num">1</span></div>
+              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p2.jpg" data-alt="B 端复盘 · 页面 2" data-group="ks-b"><img loading="lazy" src="assets/ks/ks_b_review_p2.jpg" alt="B 端复盘 p2" /><span class="page-strip__num">2</span></div>
+              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p3.jpg" data-alt="B 端复盘 · 页面 3" data-group="ks-b"><img loading="lazy" src="assets/ks/ks_b_review_p3.jpg" alt="B 端复盘 p3" /><span class="page-strip__num">3</span></div>
+              <div class="page-strip__item" data-modal="assets/ks/ks_b_review_p4.png" data-alt="B 端复盘 · 页面 4" data-group="ks-b"><img loading="lazy" src="assets/ks/ks_b_review_p4.png" alt="B 端复盘 p4" /><span class="page-strip__num">4</span></div>
             </div>
           </div>
         </article>
@@ -1066,7 +1066,7 @@
           </div>
 
           <figure class="work__hero" data-modal="assets/bgy/bgy_invest_1.png" data-alt="投资测算 · 图 1" data-group="bgy-inv">
-            <img src="assets/bgy/bgy_invest_1.png" alt="投资测算" />
+            <img loading="lazy" src="assets/bgy/bgy_invest_1.png" alt="投资测算" />
             <span class="work__zoom">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg>
               点击查看
@@ -1076,8 +1076,8 @@
           <div class="page-strip">
             <div class="page-strip__label">投资测算 · 2 张</div>
             <div class="page-strip__grid">
-              <div class="page-strip__item" data-modal="assets/bgy/bgy_invest_1.png" data-alt="投资测算 · 财务测算" data-group="bgy-inv"><img src="assets/bgy/bgy_invest_1.png" alt="投资测算 1" /><span class="page-strip__num">1</span></div>
-              <div class="page-strip__item" data-modal="assets/bgy/bgy_invest_2.png" data-alt="投资测算 · 核心数据" data-group="bgy-inv"><img src="assets/bgy/bgy_invest_2.png" alt="投资测算 2" /><span class="page-strip__num">2</span></div>
+              <div class="page-strip__item" data-modal="assets/bgy/bgy_invest_1.png" data-alt="投资测算 · 财务测算" data-group="bgy-inv"><img loading="lazy" src="assets/bgy/bgy_invest_1.png" alt="投资测算 1" /><span class="page-strip__num">1</span></div>
+              <div class="page-strip__item" data-modal="assets/bgy/bgy_invest_2.png" data-alt="投资测算 · 核心数据" data-group="bgy-inv"><img loading="lazy" src="assets/bgy/bgy_invest_2.png" alt="投资测算 2" /><span class="page-strip__num">2</span></div>
             </div>
           </div>
         </article>
@@ -1470,7 +1470,7 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg>
   </button>
   <div class="modal__stage" id="modal-stage">
-    <img id="modal-img" src="" alt="" />
+    <img loading="lazy" id="modal-img" src="" alt="" />
   </div>
   <button class="modal__nav modal__nav--next" aria-label="下一张">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
@@ -1483,6 +1483,56 @@
 </div>
 
 <script src="js/main.js?v=20260826b"></script>
+
+<script>
+/* 摄影背景懒加载：CSS 用 var(--lbg,none) 占位，滚动到视口前才注入 URL 请求。
+   首屏 hero 背景不走这里（立即加载 + preload）。放在 body 末尾确保所有区块已在 DOM。 */
+(function(){
+  var lazyBgs = [
+    ['#about', 'assets/photo/bg/DSC04912.jpg'],
+    ['.works', 'assets/photo/bg/微信图片_20260805194602_31_5.jpg'],
+    ['#stage-anker', 'assets/photo/bg/微信图片_20260805194602_31_5.jpg'],
+    ['#stage-kuaishou', 'assets/photo/bg/微信图片_20260805194602_22_5.jpg'],
+    ['#stage-ai', 'assets/photo/bg/DSC07551.jpg'],
+    ['#stage-bgy', 'assets/photo/bg/DSC04718.jpg'],
+    ['#stage-project', 'assets/photo/bg/DSC04238.jpg'],
+    ['#interests', 'assets/photo/bg/photo_doc_2.jpg'],
+    ['#honors', 'assets/photo/bg/photo_doc_1.jpg']
+  ];
+  function paintBg(el){
+    if (el.__bgDone) return;
+    el.__bgDone = 1;
+    el.style.setProperty('--lbg', "url('" + el.__bgUrl + "')");
+  }
+  function scan(){
+    var allDone = true;
+    lazyBgs.forEach(function(pair){
+      var el = document.querySelector(pair[0]);
+      if (!el || el.__bgDone) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 500 && r.bottom > -500) paintBg(el);
+      else allDone = false;
+    });
+    return allDone;
+  }
+  lazyBgs.forEach(function(pair){ var el = document.querySelector(pair[0]); if (el) el.__bgUrl = pair[1]; });
+  if ('IntersectionObserver' in window) {
+    var bgIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ paintBg(en.target); bgIO.unobserve(en.target); } });
+    }, { root: null, rootMargin: '500px 0px', threshold: 0 });
+    lazyBgs.forEach(function(pair){ var el = document.querySelector(pair[0]); if (el) bgIO.observe(el); });
+  }
+  // scroll 兜底扫描：覆盖 IO 在连续快速跳转时丢帧的情况
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ scan(); ticking = false; });
+  }, { passive: true });
+  scan();
+  setTimeout(function(){ lazyBgs.forEach(function(pair){ var el=document.querySelector(pair[0]); if(el){el.__bgUrl=pair[1];paintBg(el);} }); }, 12000);
+})();
+</script>
 
 </body>
 </html>
