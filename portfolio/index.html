@@ -80,8 +80,8 @@
 
   /* ===== 各区块背景：以实拍作品按「色调 ↔ 内容情绪」策展式铺底 =====
      每区一张自己拍的照片作底，压一层深色渐变保证文字可读、只透出色调与纹理。
-     防模糊策略：不做任何超过原生尺寸的放大——统一 fixed + cover（≈原生分辨率），
-     用「每区换图 + 不同取景位」代替「放大裁切」，深色压暗层进一步掩盖软化。
+     防模糊策略：统一 fixed + cover，让背景图相对视口按原生尺寸显示（不随超高区块高度放大），
+     用「每区换图 + 不同取景位」代替「放大裁切」。
      严格避让：首页火山图(DJI_0026/photo_doc_3)只出现在 hero，不重复。 */
   .section,.works,.section--photography,#about,#interests,#honors,.contact{position:relative;isolation:isolate;overflow:hidden;}
   #about{background:
@@ -134,6 +134,11 @@
   .contact{background:
     linear-gradient(130deg, rgba(255,244,222,.06) 0%, rgba(255,244,222,0) 45%),
     linear-gradient(155deg, #1e1710 0%, #13110d 100%);}
+  /* 防糊关键：背景图相对「视口」铺底（≈原生 1600×900，放大约 1.0 倍），
+     禁止 cover 按超高区块高度放大（.works 高 1.7 万 px 会被放大 ~20 倍致糊）。
+     fixed 让图片以原生像素贴合视口，长区块滚动时纹理保持清晰。 */
+  #about,.works,#stage-anker,#stage-kuaishou,#stage-ai,#stage-bgy,#stage-project,#interests,#honors{
+    background-attachment:fixed;}
 
   /* ===== 全宽铺满：除左侧导航栏外，所有区块背景铺满视口宽（消灭黑边） =====
      ① main 直属区块解除 max-width（内容仍限宽保持版式）；
