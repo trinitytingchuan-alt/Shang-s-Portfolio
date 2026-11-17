@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Italiana&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Italiana&display=swap" /></noscript>
-<link rel="preload" as="image" href="assets/photo/bg/DJI_0026-编辑.jpg" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/photo/bg/DJI_0026-编辑.webp" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/photo/me/303153c2fe8ff5c9ba67d9c2846c5160.webp" fetchpriority="high" />
 <link rel="stylesheet" href="css/style.css?v=20260827a" />
 <style>
@@ -202,7 +202,7 @@
 
   /* HERO：整图背景 + 电影式入场 */
   .hero{position:relative;overflow:hidden;isolation:isolate;}
-  .hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,7,6,.05),rgba(7,7,6,.45)),url('assets/photo/bg/DJI_0026-编辑.jpg') center/cover;filter:saturate(.95) contrast(1.02);transform:scale(1.05);animation:hero-cover 1.9s cubic-bezier(.76,0,.24,1) both,hero-breathe 16s ease-in-out 2s infinite alternate;}
+  .hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,7,6,.05),rgba(7,7,6,.45)),url('assets/photo/bg/DJI_0026-编辑.webp') center/cover;filter:saturate(.95) contrast(1.02);transform:scale(1.05);animation:hero-cover 1.9s cubic-bezier(.76,0,.24,1) both,hero-breathe 16s ease-in-out 2s infinite alternate;}
   .hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,5,4,.45) 0%,rgba(4,5,4,.08) 55%,rgba(4,5,4,.30) 100%),linear-gradient(180deg,rgba(4,5,4,.02),rgba(4,5,4,.55));}
   .hero>*{position:relative;z-index:2;}
   .hero__title{text-shadow:0 2px 30px rgba(0,0,0,.55);}
@@ -1490,15 +1490,15 @@
    首屏 hero 背景不走这里（立即加载 + preload）。放在 body 末尾确保所有区块已在 DOM。 */
 (function(){
   var lazyBgs = [
-    ['#about', 'assets/photo/bg/DSC04912.jpg'],
-    ['.works', 'assets/photo/bg/微信图片_20260805194602_31_5.jpg'],
-    ['#stage-anker', 'assets/photo/bg/微信图片_20260805194602_31_5.jpg'],
-    ['#stage-kuaishou', 'assets/photo/bg/微信图片_20260805194602_22_5.jpg'],
-    ['#stage-ai', 'assets/photo/bg/DSC07551.jpg'],
-    ['#stage-bgy', 'assets/photo/bg/DSC04718.jpg'],
-    ['#stage-project', 'assets/photo/bg/DSC04238.jpg'],
-    ['#interests', 'assets/photo/bg/photo_doc_2.jpg'],
-    ['#honors', 'assets/photo/bg/photo_doc_1.jpg']
+    ['#about', 'assets/photo/bg/DSC04912.webp'],
+    ['.works', 'assets/photo/bg/微信图片_20260805194602_31_5.webp'],
+    ['#stage-anker', 'assets/photo/bg/微信图片_20260805194602_31_5.webp'],
+    ['#stage-kuaishou', 'assets/photo/bg/微信图片_20260805194602_22_5.webp'],
+    ['#stage-ai', 'assets/photo/bg/DSC07551.webp'],
+    ['#stage-bgy', 'assets/photo/bg/DSC04718.webp'],
+    ['#stage-project', 'assets/photo/bg/DSC04238.webp'],
+    ['#interests', 'assets/photo/bg/photo_doc_2.webp'],
+    ['#honors', 'assets/photo/bg/photo_doc_1.webp']
   ];
   function paintBg(el){
     if (el.__bgDone) return;
