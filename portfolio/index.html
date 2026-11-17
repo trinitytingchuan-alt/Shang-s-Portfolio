@@ -193,12 +193,12 @@
   @media (max-width:900px){
     #stage-anker,#stage-kuaishou,#stage-ai,#stage-bgy,#stage-project{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px;}
   }
-  /* 预览卡片：偏实的毛玻璃（高不透明度+blur），与照片背景拉开层次、不抢主体风头 */
+  /* 预览卡片：半透明毛玻璃（rgba 半透明底 + blur + 细白边），与照片背景拉开层次、不抢主体风头 */
   .work__hero,.page-strip__item,.photo-item{
-    background:rgba(255,244,222,.04).68);
+    background:rgba(255,249,240,.12);
     -webkit-backdrop-filter:blur(18px) saturate(1.2);
     backdrop-filter:blur(18px) saturate(1.2);
-    border:1px solid rgba(255,249,240,.14);
+    border:1px solid rgba(255,249,240,.28);
   }
   /* 摄影作品：去掉圆角，用方角 */
   .photo-item{border-radius:0;}
@@ -262,6 +262,9 @@
   .page-strip__num{color:#f5f1ea}
   .modal__close{color:#f5f1ea}
   .modal__nav{color:#f5f1ea}
+  /* 图片预览框：全屏遮罩与角标一律半透明毛玻璃，禁纯黑块（style.css 的黑底只在此页覆盖） */
+  .modal{background:rgba(18,15,12,.58);-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);}
+  .work__zoom{background:rgba(28,24,20,.52);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,249,240,.32);}
   </style>
 <style id="ai-deck-style">
 #ai-deck {
@@ -1500,7 +1503,7 @@
     ['.works', 'assets/photo/bg/微信图片_20260805194602_31_5.webp'],
     ['#stage-anker', 'assets/photo/bg/微信图片_20260805194602_31_5.webp'],
     ['#stage-kuaishou', 'assets/photo/bg/微信图片_20260805194602_22_5.webp'],
-    ['#stage-ai', 'assets/photo/bg/DSC07551.webp'],
+    ['#stage-ai', 'assets/photo/bg/微信图片_20260805194602_24_5.webp'],
     ['#stage-bgy', 'assets/photo/bg/DSC04718.webp'],
     ['#stage-project', 'assets/photo/bg/DSC04238.webp'],
     ['#interests', 'assets/photo/bg/photo_doc_2.webp'],
