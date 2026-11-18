@@ -338,6 +338,9 @@
     transition:opacity .3s var(--ease-out),transform .4s var(--ease-out);}
   #ux-toast.is-shown{opacity:1;transform:translate(-50%,0);}
 
+  /* 四层架构每层的点睛句（职责定位），金色强调 */
+  #ai-deck .ad-arch__desc b{display:block;margin-top:7px;padding-top:6px;border-top:1px solid var(--color-line-soft);color:var(--color-accent);font-weight:500;font-size:11.5px;letter-spacing:.02em;}
+
   /* 5) 减少动效偏好：仅保留必要的淡入 */
   @media (prefers-reduced-motion:reduce){
     .reveal{transform:none;transition:opacity .3s ease;}
@@ -377,30 +380,30 @@
   transform:translate(-50%,-50%) rotate(45deg);background:#14110d;border:1px solid rgba(200,178,107,.85);
   box-shadow:0 0 12px rgba(200,178,107,.5),inset 0 0 3px rgba(200,178,107,.3);} #ai-deck .ad-eyebrow {font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent);display:block;margin-bottom:14px;} #ai-deck .ad-page__header {display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:14px;} #ai-deck .ad-page__num {font-family:var(--font-num);font-size:clamp(28px,3.2vw,40px);line-height:1;color:var(--color-accent);font-weight:400;} #ai-deck .ad-page__title {font-family:var(--font-display);font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;color:var(--color-fg);line-height:1.2;transition:text-shadow .3s;} #ai-deck .ad-page__title:hover {text-shadow:0 0 14px rgba(200,178,107,.35);} #ai-deck .ad-page__title-en {font-family:var(--font-en);font-size:17px;font-style:italic;color:var(--color-muted);margin-left:auto;} #ai-deck .ad-lede {font-family:var(--font-display);font-size:18px;line-height:1.75;color:var(--color-fg-soft);max-width:1180px;margin-bottom:8px;} #ai-deck .ad-detail {font-size:13px;line-height:1.8;color:var(--color-muted);max-width:1180px;} #ai-deck .ad-subhead {font-family:var(--font-display);font-size:19px;color:var(--color-fg);margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;} #ai-deck .ad-subhead::before {content:"";width:14px;height:1px;background:var(--color-accent);flex:none;transform:translateY(-4px);} #ai-deck .ad-subhead span {font-family:var(--font-mono);font-size:10.5px;color:var(--color-accent);letter-spacing:.1em;} #ai-deck /* 数据条 */
 .ad-stats {display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 0;border:1px solid var(--color-line);border-radius:8px;overflow:hidden;
-  background:rgba(255,244,222,.04).5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);} #ai-deck .ad-stat {padding:16px 18px;border-right:1px solid var(--color-line-soft);} #ai-deck .ad-stat:last-child {border-right:none;} #ai-deck .ad-stat__num {font-family:var(--font-num);font-size:26px;line-height:1.1;color:var(--color-accent-soft);} #ai-deck .ad-stat__num small {font-size:13px;color:var(--color-fg-soft);} #ai-deck .ad-stat__label {font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--color-muted);text-transform:uppercase;margin-top:6px;} #ai-deck /* 流程链 */
+  background:rgba(255,244,222,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);} #ai-deck .ad-stat {padding:16px 18px;border-right:1px solid var(--color-line-soft);} #ai-deck .ad-stat:last-child {border-right:none;} #ai-deck .ad-stat__num {font-family:var(--font-num);font-size:26px;line-height:1.1;color:var(--color-accent-soft);} #ai-deck .ad-stat__num small {font-size:13px;color:var(--color-fg-soft);} #ai-deck .ad-stat__label {font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--color-muted);text-transform:uppercase;margin-top:6px;} #ai-deck /* 流程链 */
 .ad-flow {display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0 0;} #ai-deck .ad-flow--5 {grid-template-columns:repeat(5,1fr);} #ai-deck .ad-flow__step {position:relative;padding:14px 12px 13px;border:1px solid var(--color-line);border-radius:7px;
-  background:rgba(255,244,222,.04).5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:rgba(255,244,222,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   transition:border-color .35s,transform .35s var(--ease-out),box-shadow .35s;} #ai-deck .ad-flow__step:hover {border-color:rgba(200,178,107,.5);transform:translateY(-3px);box-shadow:0 0 20px rgba(200,178,107,.16);} #ai-deck .ad-flow__step::before {content:"";position:absolute;top:-4px;left:50%;width:6px;height:6px;transform:translateX(-50%) rotate(45deg);
   background:var(--color-bg-elev);border:1px solid rgba(200,178,107,.8);} #ai-deck .ad-flow__no {font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--color-accent);} #ai-deck .ad-flow__name {font-family:var(--font-display);font-size:17px;color:var(--color-fg);margin:7px 0 5px;} #ai-deck .ad-flow__desc {font-size:12.5px;line-height:1.6;color:var(--color-fg-soft);} #ai-deck /* 卡片 */
 .ad-grid {display:grid;gap:10px;} #ai-deck .ad-grid--2 {grid-template-columns:repeat(2,1fr);} #ai-deck .ad-grid--4 {grid-template-columns:repeat(4,1fr);} #ai-deck .ad-card {position:relative;padding:16px 16px 15px;border:1px solid var(--color-line);border-radius:8px;
-  background:rgba(255,244,222,.04).55);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
+  background:rgba(255,244,222,.055);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
   transition:border-color .35s,transform .35s var(--ease-out),box-shadow .35s;} #ai-deck .ad-card:hover {border-color:rgba(200,178,107,.45);transform:translateY(-3px);box-shadow:0 0 20px rgba(200,178,107,.14),0 12px 26px rgba(0,0,0,.4);} #ai-deck .ad-card__no {font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--color-accent);} #ai-deck .ad-card__title {font-family:var(--font-display);font-size:18px;color:var(--color-fg);margin:8px 0 6px;} #ai-deck .ad-card__text {font-size:12.5px;line-height:1.7;color:var(--color-fg-soft);} #ai-deck .ad-card--accent {background:rgba(200,178,107,.055);border-color:rgba(200,178,107,.3);} #ai-deck /* FOCUS 主次分层 */
-.ad-focus {margin:14px 0 0;display:grid;gap:16px;} #ai-deck .ad-focus__tier {border:1px solid var(--color-line);border-radius:10px;padding:14px 16px 16px;background:rgba(255,244,222,.04).5);
+.ad-focus {margin:14px 0 0;display:grid;gap:16px;} #ai-deck .ad-focus__tier {border:1px solid var(--color-line);border-radius:10px;padding:14px 16px 16px;background:rgba(255,244,222,.05);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .35s,box-shadow .35s;} #ai-deck .ad-focus__tier:hover {border-color:rgba(200,178,107,.55);box-shadow:0 0 18px rgba(200,178,107,.14);} #ai-deck .ad-focus__tier--core {border-color:rgba(200,178,107,.38);background:rgba(200,178,107,.055);} #ai-deck .ad-focus__tier-head {display:flex;align-items:baseline;gap:10px;margin-bottom:13px;padding-bottom:10px;border-bottom:1px solid var(--color-line-soft);} #ai-deck .ad-focus__tier-tag {font-family:var(--font-display);font-size:15px;color:var(--color-accent);letter-spacing:.02em;flex:none;} #ai-deck .ad-focus__tier--supp .ad-focus__tier-tag {color:var(--color-fg-soft);} #ai-deck .ad-focus__tier-sub {font-size:12px;line-height:1.4;color:var(--color-fg-soft);} #ai-deck .ad-focus__list {list-style:none;margin:0;padding:0;display:grid;gap:13px;} #ai-deck .ad-focus__item {display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;} #ai-deck .ad-focus__idx {font-family:var(--font-num);font-size:17px;line-height:1.1;color:var(--color-accent);} #ai-deck .ad-focus__tier--supp .ad-focus__idx {color:var(--color-fg-soft);font-size:14px;} #ai-deck .ad-focus__title {font-family:var(--font-display);font-size:16px;color:var(--color-fg);margin:0 0 4px;} #ai-deck .ad-focus__text {font-size:12.5px;line-height:1.65;color:var(--color-fg-soft);margin:0;} #ai-deck /* 编号行 */
 .ad-rows {margin:14px 0 0;border-top:1px solid var(--color-line-soft);} #ai-deck .ad-row {display:grid;grid-template-columns:82px 1fr;gap:14px;padding:11px 4px;border-bottom:1px solid var(--color-line-soft);align-items:baseline;} #ai-deck .ad-row__no {font-family:var(--font-display);font-size:15px;letter-spacing:.02em;color:var(--color-accent);} #ai-deck .ad-row__body {font-size:13px;line-height:1.75;color:var(--color-fg-soft);} #ai-deck .ad-row__body b {color:var(--color-fg);font-weight:600;} #ai-deck /* 闸门链 */
 .ad-chips {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;} #ai-deck .ad-chip {font-family:var(--font-mono);font-size:11.5px;color:var(--color-fg-soft);border:1px solid var(--color-line);
-  border-radius:4px;padding:9px 12px;background:rgba(255,244,222,.025).7);white-space:nowrap;} @media(max-width:780px) {#ai-deck .ad-chips {grid-template-columns:repeat(2,1fr);} } @media(max-width:560px) {#ai-deck .ad-chips {grid-template-columns:1fr;} } #ai-deck .ad-chip b {color:var(--color-accent);font-weight:500;margin-right:7px;} #ai-deck .ad-chip--hard {border-color:rgba(200,178,107,.42);background:rgba(200,178,107,.07);color:var(--color-fg);} #ai-deck .ad-note {font-size:12.5px;line-height:1.75;color:var(--color-muted);margin-top:12px;} #ai-deck /* 四层架构 */
-.ad-arch {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0;} #ai-deck .ad-arch__cell {padding:13px 14px;border:1px solid var(--color-line);border-radius:7px;background:rgba(255,244,222,.04).5);
+  border-radius:4px;padding:9px 12px;background:rgba(255,244,222,.07);white-space:nowrap;} @media(max-width:780px) {#ai-deck .ad-chips {grid-template-columns:repeat(2,1fr);} } @media(max-width:560px) {#ai-deck .ad-chips {grid-template-columns:1fr;} } #ai-deck .ad-chip b {color:var(--color-accent);font-weight:500;margin-right:7px;} #ai-deck .ad-chip--hard {border-color:rgba(200,178,107,.42);background:rgba(200,178,107,.07);color:var(--color-fg);} #ai-deck .ad-note {font-size:12.5px;line-height:1.75;color:var(--color-muted);margin-top:12px;} #ai-deck /* 四层架构 */
+.ad-arch {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0;} #ai-deck .ad-arch__cell {padding:13px 14px;border:1px solid var(--color-line);border-radius:7px;background:rgba(255,244,222,.05);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .35s,box-shadow .35s;} #ai-deck .ad-arch__cell:hover {border-color:rgba(200,178,107,.45);box-shadow:0 0 16px rgba(200,178,107,.12);} #ai-deck .ad-arch__no {font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--color-accent);} #ai-deck .ad-arch__name {font-family:var(--font-display);font-size:18px;color:var(--color-fg);margin:6px 0 5px;} #ai-deck .ad-arch__desc {font-size:12.5px;line-height:1.65;color:var(--color-fg-soft);} #ai-deck /* 确定性边界 */
 .ad-boundary {display:flex;margin:10px 0 0;border:1px solid var(--color-line);border-radius:7px;overflow:hidden;} #ai-deck .ad-boundary__seg {flex:1;padding:11px 16px;font-size:12.5px;line-height:1.6;color:var(--color-fg-soft);
-  background:rgba(255,244,222,.025).6);border-right:1px solid var(--color-line-soft);} #ai-deck .ad-boundary__seg:last-child {border-right:none;} #ai-deck .ad-boundary__seg--hard {background:rgba(200,178,107,.055);} #ai-deck .ad-boundary__seg b {display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--color-accent);font-weight:500;margin-bottom:5px;} #ai-deck /* 关键设计：序号+标题在左列，正文在右列，标题不再独占整行 */
+  background:rgba(255,244,222,.06);border-right:1px solid var(--color-line-soft);} #ai-deck .ad-boundary__seg:last-child {border-right:none;} #ai-deck .ad-boundary__seg--hard {background:rgba(200,178,107,.055);} #ai-deck .ad-boundary__seg b {display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--color-accent);font-weight:500;margin-bottom:5px;} #ai-deck /* 关键设计：序号+标题在左列，正文在右列，标题不再独占整行 */
 .ad-designs {display:grid;gap:7px;margin:13px 0 0;} #ai-deck .ad-design {display:grid;grid-template-columns:138px 1fr;gap:18px;padding:12px 18px;border:1px solid var(--color-line);border-radius:8px;
-  background:rgba(255,244,222,.04).55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  background:rgba(255,244,222,.055);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   transition:border-color .35s,box-shadow .35s;} #ai-deck .ad-design:hover {border-color:rgba(200,178,107,.42);box-shadow:0 0 18px rgba(200,178,107,.12);} #ai-deck .ad-design__head {display:flex;align-items:baseline;gap:9px;} #ai-deck .ad-design__no {font-family:var(--font-num);font-size:15px;line-height:1;color:var(--color-accent);flex:none;} #ai-deck .ad-design__title {font-family:var(--font-display);font-size:16px;color:var(--color-fg);letter-spacing:.01em;line-height:1.25;} #ai-deck .ad-design__text {font-size:12.8px;line-height:1.72;color:var(--color-fg-soft);} #ai-deck /* 判定三分层 */
-.ad-tiers {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;} #ai-deck .ad-tier {padding:15px 16px;border:1px solid var(--color-line);border-radius:8px;background:rgba(255,244,222,.04).55);
+.ad-tiers {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;} #ai-deck .ad-tier {padding:15px 16px;border:1px solid var(--color-line);border-radius:8px;background:rgba(255,244,222,.055);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:border-color .35s,box-shadow .35s;} #ai-deck .ad-tier:hover {border-color:rgba(200,178,107,.45);box-shadow:0 0 16px rgba(200,178,107,.12);} #ai-deck .ad-tier--hard {border-color:rgba(200,178,107,.34);background:rgba(200,178,107,.055);} #ai-deck .ad-tier__no {font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--color-accent);} #ai-deck .ad-tier__name {font-family:var(--font-display);font-size:19px;color:var(--color-fg);margin:7px 0 3px;} #ai-deck .ad-tier__who {font-family:var(--font-mono);font-size:11px;color:var(--color-accent-soft);margin-bottom:8px;} #ai-deck .ad-tier__text {font-size:12.5px;line-height:1.7;color:var(--color-fg-soft);} @media(max-width:900px) {#ai-deck .ad-arch, #ai-deck .ad-tiers {grid-template-columns:repeat(2,1fr);} #ai-deck .ad-boundary {flex-direction:column;} #ai-deck .ad-boundary__seg {border-right:none;border-bottom:1px solid var(--color-line-soft);} #ai-deck .ad-spec__row {grid-template-columns:1fr;gap:3px;} } @media(max-width:560px) {#ai-deck .ad-arch, #ai-deck .ad-tiers {grid-template-columns:1fr;} } #ai-deck /* 图卡：底部信息条为半透明毛玻璃 */
 .ad-shots {display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px;} #ai-deck .ad-shot {position:relative;display:block;border:1px solid rgba(255,249,240,.14);border-radius:8px;overflow:hidden;
-  background:rgba(255,244,222,.04).68);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+  background:rgba(255,244,222,.07);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
   box-shadow:0 8px 26px rgba(0,0,0,.45);transition:transform .4s var(--ease-out),box-shadow .4s,border-color .4s;} #ai-deck .ad-shot:hover {border-color:rgba(200,178,107,.5);box-shadow:0 0 0 1px rgba(200,178,107,.3),0 0 26px rgba(200,178,107,.2),0 16px 36px rgba(0,0,0,.55);transform:translateY(-4px);} #ai-deck .ad-shot img {display:block;width:100%;height:auto;} #ai-deck .ad-shot__cap {position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:7px 14px;background:rgba(22,18,14,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.16);border-radius:6px;font-size:12px;color:var(--color-fg);line-height:1.4;} #ai-deck .ad-shot__cap em {font-style:normal;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--color-accent-soft);} #ai-deck /* 首屏截图：信息条移到图下方，避免压住四张入口卡 */
@@ -958,41 +961,41 @@
           <h2 class="ad-page__title">AI 构建思路与约束能力</h2>
           <span class="ad-page__title-en">System Design &amp; Guardrails</span>
         </header>
-        <p class="ad-lede">系统按四层架构组织：感知层定向采集、推理层需求推导与评分、行动层产物生成与校验、记忆层真源沉淀与留痕。下文围绕任务拆解、约束落地、事实核验、评测回归与迭代泛化五处关键设计展开，每项均可在代码或规格文档中定位。</p>
+        <p class="ad-lede">本系统面向新产品机会发现，将一次性的模型问答改造为可复用、可审计的工程流程。它回应的核心命题不是「能否生成一份分析」，而是「同一份数据，换执行人、换时间重跑，结论是否一致，每个判断是否可回溯到原始证据」。系统以四层架构组织这条链路：感知层完成多源信号的定向采集与分级核验，推理层将证据逐级收敛为可决策的需求与评分，行动层把决策固化为 PRD、GTM 与单文件网页并执行发布前校验，记忆层将真源、约束与迭代教训沉淀为可回滚资产。下文先给出架构主干，再展开五处关键设计——任务拆解、约束落地、事实核验、评测回归与迭代泛化；每项均对应真实的代码或规格文档，可逐条定位。</p>
 
         <h3 class="ad-subhead">四层架构与确定性边界</h3>
         <div class="ad-arch">
-          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · 感知</div><div class="ad-arch__name">数据源定向</div><div class="ad-arch__desc">按客群地理配置采集渠道，实行端内实测、官方渠道、第三方三级核验；采集窗口按当前日期回推近 12 个月。原始证据落盘 data/&lt;company&gt;/raw/。</div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · 推理</div><div class="ad-arch__name">需求推导</div><div class="ad-arch__desc">场景—痛点—缺口—需求逐级收敛；专家评审与十维加权评分并入本层。归纳与推导标准见 specs/2026-09-14-02-产品定义。</div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · 行动</div><div class="ad-arch__name">产出与校验</div><div class="ad-arch__desc">依次生成 PRD、GTM 与单文件网页；QA、构建、内容锁基线串为发布前完整校验链，共 12 道闸门（verify-all.mjs）。</div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · 记忆</div><div class="ad-arch__name">真源与留痕</div><div class="ad-arch__desc">data.json 为唯一真源，约束与规则存于 specs 与 harness；每次改动沉淀反思日志与版本记录，支持按提交回滚。</div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · 感知 PERCEIVE</div><div class="ad-arch__name">多源采集与分级核验</div><div class="ad-arch__desc">输入为目标客群与渠道配置；按端内实测 / 官方披露 / 第三方报告三级核验，窗口回推近 12 个月；产出带来源、日期与摘要的原始证据，落盘 data/&lt;company&gt;/raw/。<b>职责边界 · 证据先于结论，唯一非确定性环节。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · 推理 REASON</div><div class="ad-arch__name">需求收敛与加权评分</div><div class="ad-arch__desc">输入为原始证据；按场景锚定 → 痛点提炼 → 缺口映射 → 需求收敛逐级推导，专家评审与十维加权评分并入本层；产出带优先级的需求池，标准见 specs/2026-09-14-02-产品定义。<b>职责边界 · 归纳与推断隔离，结论可回溯至证据。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · 行动 ACT</div><div class="ad-arch__name">产物生成与发布校验</div><div class="ad-arch__desc">输入为需求与评分；生成 PRD、GTM 与单文件网页，随后进入 QA、构建与内容锁基线串成的发布前校验链，共 12 道闸门（verify-all.mjs）；任一阻断即不得发布。<b>职责边界 · 确定性闸门前置，产物不越规则。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · 记忆 REMEMBER</div><div class="ad-arch__name">真源沉淀与全量留痕</div><div class="ad-arch__desc">输入为每轮变更结果与教训；data.json 作为唯一真源，约束见 specs、闸门在 harness，反思日志与版本记录同步沉淀；产出可按提交精确回滚的资产链。<b>职责边界 · 单一真源，跨主体复用可复现。</b></div></div>
         </div>
         <div class="ad-boundary">
-          <div class="ad-boundary__seg"><b>数据采集为唯一非确定性环节</b>联网检索结果随查询波动，一致性约束不覆盖该阶段。</div>
-          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>数据落盘后为确定性环节</b>同一份数据，无论执行时间与执行主体，产物须保持字节级一致。</div>
+          <div class="ad-boundary__seg"><b>采集阶段 · 非确定性</b>联网检索结果随查询词、时段与平台状态波动，一致性约束不覆盖该环节；以窗口限定、多源交叉与来源留痕约束其可信度。</div>
+          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>数据落盘后 · 确定性</b>同一份数据，无论执行时间或执行主体，产物须保持字节级一致；该一致性由闸门链强制，不依赖人工复核。</div>
         </div>
 
         <h3 class="ad-subhead">关键设计</h3>
         <div class="ad-designs">
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">任务拆解</h4></div>
-            <p class="ad-design__text">机会发现横跨采集、推导、评审、撰写多个职能，若交由模型一次性完成，过程不可控、结论不可复核。系统将其固化为五步串行流程：数据研究、产品定义、专家评审、PRD 与 GTM 撰写、生成注入与发布。每步在规格文档中声明输入、动作与验收标准，模型进入该步才加载对应规则，既限定其发挥边界，也避免无关规则相互干扰。流程定义见 specs/roadmap.md。</p>
+            <p class="ad-design__text">机会发现横跨采集、推导、评审、撰写多个职能，交由模型一次性完成则过程不可控、结论不可复核。系统将其固化为五步串行流程：数据研究、产品定义、专家评审、PRD 与 GTM 撰写、生成注入与发布。每步在规格文档中声明输入、动作与验收标准，模型进入该步才加载对应规则，既限定发挥边界，也隔离无关规则干扰。流程定义见 specs/roadmap.md。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">约束落地</h4></div>
-            <p class="ad-design__text">协作约定真正起作用的关键，不在于「写下来」，而在于「由谁确保执行」。全部约束集中登记并按流程步骤归位，再按可靠程度分三层落地：确定性规则（格式、引用、占位符等）由质量脚本在构建与发布环节直接拦截；需人工判断的，安排在每步开头自查与锁基线前审核；约定从人工核查升级为机器强制的触发条件也已写明。三层机制使每条约束都可追责。</p>
+            <p class="ad-design__text">约束的有效性取决于执行主体与裁决方式，而非文本本身。全部约束集中登记并按流程步骤归位，再按可靠程度分三层落地：确定性规则（格式、引用、占位符等）由质量脚本在构建与发布环节直接拦截；需人工判断的，安排在每步开头自查与锁基线前审核；约定从人工核查升级为机器强制的触发条件亦已写明。三层机制使每条约束都可追责。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">事实核验</h4></div>
-            <p class="ad-design__text">分析结论的可信度，取决于事实是否经得起复核。系统设两条底线：已具备的能力不得表述为缺失，缺口必须说明核验方式与数据窗口；无可靠信源的需求不予立项。为防止模型自采自判，采集阶段由隔离的子任务边采边核，只比对原文、不参与归纳；产出候选前须先枚举己方既有能力，命中即拦截（capability-hook.mjs）。</p>
+            <p class="ad-design__text">结论的可信度取决于事实是否经得起复核。系统设两条底线：已具备的能力不得表述为缺失，缺口必须说明核验方式与数据窗口；无可靠信源的需求不予立项。为杜绝自采自判，采集阶段由隔离子任务边采边核，只比对原文、不参与归纳；产出候选前须先枚举己方既有能力，命中即拦截（capability-hook.mjs）。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">评测回归</h4></div>
-            <p class="ad-design__text">如何确认一版不比上一版退步？系统将评测资产分为两类：一类是机器可裁决的确定性闸门（gates.json，覆盖格式、结构、引用、证据复用等），命中即阻断；一类是真实历史判定案例（golden-cases.json），仅用于语义校准，不编造。每次改动与上一版逐题比对，任一题目由通过转为挂起即阻断发布，总分上升也不豁免。</p>
+            <p class="ad-design__text">版本是否退步，以逐题比对裁决而非总分阈值。评测资产分为两类：机器可裁决的确定性闸门（gates.json，覆盖格式、结构、引用、证据复用等），命中即阻断；真实历史判定案例（golden-cases.json）仅用于语义校准，不编造。每次改动与上一版逐题比对，任一题目由通过转为挂起即阻断发布，总分上升不豁免。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">迭代与泛化</h4></div>
-            <p class="ad-design__text">系统把复盘机制内置化：同类错误再次出现，当轮即落成机器检查并挂入闸门链，用现有数据实测可复现，同时转为标准考题。为支持跨主体复用，公司相关表述全部占位符化，换一家客户仅需替换数据文件；数据切片脚本按职责分工，改前备份、改后校验、失败回滚。机器闸门只在数据收口、重点确认、发布前三个节点全量执行，避免无谓的重复开销。</p>
+            <p class="ad-design__text">复盘机制内置于流程：同类错误再现，当轮即落成机器检查并挂入闸门链，用现有数据实测可复现，同时转为标准考题。为支持跨主体复用，公司相关表述全部占位符化，更换客户仅需替换数据文件；数据切片脚本按职责分工，改前备份、改后校验、失败回滚。机器闸门仅在数据收口、重点确认、发布前三个节点全量执行，避免重复开销。</p>
           </article>
         </div>
 
@@ -1002,7 +1005,7 @@
           <div class="ad-tier"><div class="ad-tier__no">L2 · AI 裁判</div><div class="ad-tier__name">黄金用例</div><div class="ad-tier__who">GI · 语义校准</div><div class="ad-tier__text">机器仅校验字段是否填写；人群规模、创新成立等语义判断由裁判对照真实案例裁决，评分主体与执行主体隔离，禁止自评。</div></div>
           <div class="ad-tier"><div class="ad-tier__no">L3 · 人工检查点</div><div class="ad-tier__name">Top3 摘要确认</div><div class="ad-tier__who">人工判断检查点</div><div class="ad-tier__text">判定机会摘要是否值得推进；未通过即回产品定义重做，不接受回退，须回上游修正。</div></div>
         </div>
-        <p class="ad-note">判定顺序固定为代码端、AI 裁判、人工。</p>
+        <p class="ad-note">判定优先级：代码强制 &gt; AI 裁判 &gt; 人工检查点；前序未通过时，后序不介入。</p>
 
       </div>
     </section>
