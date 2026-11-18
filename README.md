@@ -1,4 +1,4 @@
-# 尚文蜓 · 作品集
+﻿# 尚文蜓 · 作品集
 
 静态作品集网站（纯 HTML/CSS/JS，无任何构建依赖），部署到公网后任何人可点击查看。
 
@@ -68,5 +68,5 @@ workbuddy/
 ## 说明
 
 - 全部内容为静态文件，部署后无需再维护。
-- 联系方式与 GitHub 链接已内嵌：邮箱 trinity_ting@163.com · 手机 13249086026 · GitHub @trinitytingchuan-alt
+- 联系方式与 GitHub 链接已内嵌：邮箱 trinity_ting@163.com · 手机 15840208896 · GitHub @trinitytingchuan-alt
 - 若需更换 GitHub 链接，直接编辑 `index.html` 中 `github-link` 与 `github-link-contact` 对应地址。
