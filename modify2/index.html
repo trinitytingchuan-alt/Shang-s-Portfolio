@@ -111,13 +111,16 @@
   #stage-project{background:
     linear-gradient(180deg, rgba(7,7,6,.44) 0%, rgba(7,7,6,.62) 100%),
     var(--lbg,none) center 55%/cover;}
-  /* 摄影区（2026-11-18 用户要求）：浅灰半透明毛玻璃，替代原暖炭灰死黑底。
-     半透明浅灰透出底层 + backdrop-filter 毛玻璃质感；文字改深墨色（见本 style 块末尾覆盖）。 */
-  .section--photography{background:
-    linear-gradient(125deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 45%),
-    linear-gradient(160deg, rgba(224,221,214,.88) 0%, rgba(206,202,193,.92) 100%);
-    -webkit-backdrop-filter:blur(22px) saturate(1.08);
-    backdrop-filter:blur(22px) saturate(1.08);}
+  /* 摄影区（2026-11-18 用户定稿）：苹果风深灰毛玻璃。深灰半透明底 + 强模糊提饱和 +
+     四周流光白高光描边（顶部亮线 + inset 内高光模拟玻璃厚度）。文字用默认浅色（删浅底深字覆盖）。 */
+  .section--photography{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,0) 38%),
+      linear-gradient(160deg, rgba(56,56,60,.64) 0%, rgba(34,34,38,.76) 100%);
+    -webkit-backdrop-filter:blur(30px) saturate(1.5);
+    backdrop-filter:blur(30px) saturate(1.5);
+    border-top:1px solid rgba(255,255,255,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 1px 0 0 rgba(255,255,255,.06), inset -1px 0 0 rgba(255,255,255,.06);}
   .photo-grid{
     background:rgba(255,250,240,.04);
     -webkit-backdrop-filter:blur(14px) saturate(1.1);
@@ -132,14 +135,15 @@
   #honors{background:
     linear-gradient(180deg, rgba(12,8,7,.45) 0%, rgba(12,8,7,.60) 100%),
     var(--lbg,none) center/cover;}
-  /* 联系区（2026-11-18 用户要求）：浅灰半透明毛玻璃，替代原深灰，视觉更轻盈统一。
-     底部与摄影区同色系浅灰玻璃，顶部细白边勾勒玻璃边界；文字改深墨色（见本 style 块末尾覆盖）。 */
-  .contact{background:
-    linear-gradient(130deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 48%),
-    linear-gradient(155deg, rgba(224,221,214,.88) 0%, rgba(206,202,193,.92) 100%);
-    -webkit-backdrop-filter:blur(22px) saturate(1.08);
-    backdrop-filter:blur(22px) saturate(1.08);
-    border-top:1px solid rgba(255,255,255,.55);}
+  /* 联系区（2026-11-18 用户定稿）：与摄影区同款苹果风深灰毛玻璃，四周流光白。 */
+  .contact{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,0) 38%),
+      linear-gradient(160deg, rgba(56,56,60,.64) 0%, rgba(34,34,38,.76) 100%);
+    -webkit-backdrop-filter:blur(30px) saturate(1.5);
+    backdrop-filter:blur(30px) saturate(1.5);
+    border-top:1px solid rgba(255,255,255,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 1px 0 0 rgba(255,255,255,.06), inset -1px 0 0 rgba(255,255,255,.06);}
   /* 防糊关键：背景图相对「视口」铺底（≈原生 1600×900，放大约 1.0 倍），
      禁止 cover 按超高区块高度放大（.works 高 1.7 万 px 会被放大 ~20 倍致糊）。
      fixed 让图片以原生像素贴合视口，长区块滚动时纹理保持清晰。 */
@@ -259,12 +263,12 @@
   [data-copy]{cursor:pointer;transition:color .2s,text-shadow .2s;}
   [data-copy]:hover{color:var(--color-accent);text-shadow:0 0 10px rgba(200,178,107,.35);}
   [data-copy].is-copied{color:var(--color-accent);text-shadow:0 0 12px rgba(200,178,107,.45);}
-  /* 联系区浅灰玻璃底：文字改深墨色（2026-11-18），白字在浅底不可读 */
-  .contact{color:#2c2924}
-  .contact .section__title{color:#211f1b}
-  .contact__label{color:rgba(44,41,36,.62)}
-  .contact__value{color:#211f1b}
-  .contact__signoff{color:rgba(44,41,36,.72)}
+  /* 联系区深灰玻璃底：文字用浅色系，靠 .main 深色投影从玻璃底中分离（2026-11-18 定稿） */
+  .contact{color:#f5f1ea}
+  .contact .section__title{color:#f5f1ea}
+  .contact__label{color:rgba(244,241,234,.72)}
+  .contact__value{color:#f5f1ea}
+  .contact__signoff{color:rgba(244,241,234,.8)}
   .page-strip__num{color:#f5f1ea}
   .modal__close{color:#f5f1ea}
   .modal__nav{color:#f5f1ea}
@@ -280,25 +284,6 @@
   .section__title:hover,.work__title:hover{text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 12px rgba(0,0,0,.55),0 0 14px rgba(200,178,107,.4);}
   a:hover{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(200,178,107,.38);}
   [data-copy]:hover,[data-copy].is-copied{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(200,178,107,.45);}
-
-  /* ===== 浅灰玻璃区文字适配（2026-11-18 用户要求，需放在 .main 投影之后覆盖） =====
-     摄影区 + 联系区已改浅灰底：①文字由白转深墨色；②深色投影在浅底会发脏，
-     改为极淡的白色高光（深字压浅底的经典浮雕），去掉黑影。摄影网格 caption 压在照片上保持原样。 */
-  .section--photography .section__title,
-  .section--photography .section__lede,
-  .section--photography .section__title-en,
-  .contact .section__title,
-  .contact .section__lede,
-  .contact .section__lede--dark,
-  .contact .section__num,
-  .contact .contact__value,
-  .contact .contact__signoff{color:#211f1b;text-shadow:0 1px 0 rgba(255,255,255,.6);}
-  .section--photography .section__num--display{color:#8a6a2a;text-shadow:0 1px 0 rgba(255,255,255,.5);}
-  .section--photography .section__lede,
-  .contact .section__lede--dark{color:rgba(33,31,27,.82);}
-  .contact .section__title-en,
-  .contact__label{color:rgba(33,31,27,.6);text-shadow:0 1px 0 rgba(255,255,255,.55);}
-  .contact__item{border-top-color:rgba(43,39,32,.28);}
   </style>
 <style id="ai-deck-style">
 #ai-deck {
