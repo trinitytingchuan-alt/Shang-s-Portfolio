@@ -961,22 +961,22 @@
           <h2 class="ad-page__title">AI 构建思路与约束能力</h2>
           <span class="ad-page__title-en">System Design &amp; Guardrails</span>
         </header>
-        <p class="ad-lede">本系统面向新产品机会发现，将一次性的模型问答改造为可复用、可审计的工程流程。它回应的核心命题是产出的确定性与可追溯性：同一份数据，无论由谁执行、在什么时间重跑，结论都应保持一致，并且每个判断都能回溯到原始证据。系统以四层架构组织这条链路：感知层完成多源信号的定向采集与分级核验，推理层将证据逐级收敛为可决策的需求与评分，行动层把决策固化为 PRD、GTM 与单文件网页并执行发布前校验，记忆层将真源、约束与迭代教训沉淀为可回滚资产。下文先给出架构主干，随后依次展开任务拆解、约束落地、事实核验、评测回归与迭代泛化五处关键设计，每项均对应真实的代码或规格文档，可逐条定位。</p>
+        <p class="ad-lede">本系统把机会发现从一次性的模型问答，改造成一条可复用、可审计的工程链路。这样做是为了让分析结果足够稳定：同一份数据无论由谁执行、何时重跑，结论都保持一致，每个判断也都能回溯到原始证据。整条链路按四层架构组织，各层职责清晰、逐级衔接。感知层负责采集多源市场信号并按级别核验来源；推理层把核验过的证据逐级收敛为需求与评分；行动层依据评分生成 PRD、GTM 与单文件网页，并在发布前完成全部校验；记忆层则把真源数据、约束规则与迭代教训沉淀下来，支持按提交精确回滚。下文先介绍这条架构主干，再依次说明任务拆解、约束落地、事实核验、评测回归与迭代泛化五处关键设计，每一项设计都能在代码或规格文档中找到对应实现。</p>
 
         <h3 class="ad-subhead">四层架构与确定性边界</h3>
         <div class="ad-arch">
-          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · 感知 PERCEIVE</div><div class="ad-arch__name">多源采集与分级核验</div><div class="ad-arch__desc">输入为目标客群与渠道配置；按端内实测 / 官方披露 / 第三方报告三级核验，窗口回推近 12 个月；产出带来源、日期与摘要的原始证据，落盘 data/&lt;company&gt;/raw/。<b>职责边界 · 本层是全链路中唯一的非确定性环节，所有证据均先于结论采集形成。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · 推理 REASON</div><div class="ad-arch__name">需求收敛与加权评分</div><div class="ad-arch__desc">输入为原始证据；按场景锚定 → 痛点提炼 → 缺口映射 → 需求收敛逐级推导，专家评审与十维加权评分并入本层；产出带优先级的需求池，标准见 specs/2026-09-14-02-产品定义。<b>职责边界 · 证据归纳与需求推断相互隔离，每条结论都可回溯到对应的原始证据。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · 行动 ACT</div><div class="ad-arch__name">产物生成与发布校验</div><div class="ad-arch__desc">输入为需求与评分；生成 PRD、GTM 与单文件网页，随后进入 QA、构建与内容锁基线串成的发布前校验链，共 12 道闸门（verify-all.mjs）；任一阻断即不得发布。<b>职责边界 · 全部确定性闸门在发布前执行，任何产物都不会绕过校验规则。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · 记忆 REMEMBER</div><div class="ad-arch__name">真源沉淀与全量留痕</div><div class="ad-arch__desc">输入为每轮变更结果与教训；data.json 作为唯一真源，约束见 specs、闸门在 harness，反思日志与版本记录同步沉淀；产出可按提交精确回滚的资产链。<b>职责边界 · 数据以单一真源存储，跨执行主体的复用结果均可复现。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · 感知 PERCEIVE</div><div class="ad-arch__name">多源采集与分级核验</div><div class="ad-arch__desc">本层以目标客群与渠道配置为输入，在近 12 个月的窗口内采集信号，按端内实测、官方披露、第三方报告三个级别核验来源，最终产出附带来源、日期与摘要的原始证据，统一落盘到 data/&lt;company&gt;/raw/ 目录。<b>职责边界 · 本层是全链路中唯一的联网采集环节，结果会随外部环境波动，因此所有证据都必须先于结论采集完成，避免先有结论再找依据。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · 推理 REASON</div><div class="ad-arch__name">需求收敛与加权评分</div><div class="ad-arch__desc">本层以原始证据为输入，按场景锚定、痛点提炼、缺口映射、需求收敛的顺序逐级推导，专家评审与十维加权评分也在本层完成，最终产出带优先级的需求池，评分标准见 specs/2026-09-14-02-产品定义。<b>职责边界 · 归纳证据与做出推断分属不同环节、相互隔离，因此每条结论都能回溯到对应的原始证据。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · 行动 ACT</div><div class="ad-arch__name">产物生成与发布校验</div><div class="ad-arch__desc">本层依据需求与评分生成 PRD、GTM 与单文件网页，随后依次通过 QA、构建与内容锁基线串成的发布前校验链，共 12 道闸门（verify-all.mjs），任何一道未通过都不会发布。<b>职责边界 · 全部确定性闸门都在发布之前执行完毕，确保最终上线的产物符合每一条校验规则。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · 记忆 REMEMBER</div><div class="ad-arch__name">真源沉淀与全量留痕</div><div class="ad-arch__desc">本层记录每轮变更的结果与教训：data.json 作为唯一数据真源，约束规则集中在 specs 目录，闸门脚本放在 harness 目录，反思日志与版本记录同步更新，最终形成一份可按提交精确回滚、跨执行主体复用的资产链。<b>职责边界 · 数据只有一个真源，任何人在任何时间重跑流程，都能得到同样的结果。</b></div></div>
         </div>
         <div class="ad-boundary">
-          <div class="ad-boundary__seg"><b>采集阶段 · 非确定性</b>联网检索的结果会随查询词、访问时段与平台状态而波动，属于无法保证完全一致的环节。系统通过限定采集窗口、要求多来源交叉验证并保留来源记录，使这一环节的产出依然可信、可查。</div>
-          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>数据落盘后 · 确定性</b>数据落盘之后系统进入确定性阶段：同一份数据无论何时重跑、由谁执行，生成的产物都必须保持字节级一致。这一致性由闸门链强制保障，不依赖人工复核。</div>
+          <div class="ad-boundary__seg"><b>采集阶段 · 非确定性</b>采集阶段的联网检索结果会随查询词、访问时段与平台状态而波动，属于无法完全控制的环节。为了让这一环节的产出依然可信、可查，系统限定了采集窗口，要求多来源交叉验证，并保留完整的来源记录。</div>
+          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>数据落盘后 · 确定性</b>数据落盘之后，流程进入确定性阶段：同一份数据无论何时重跑、由谁执行，生成的产物都保持字节级一致。这种一致性由闸门链强制保障，不需要依赖人工复核。</div>
         </div>
 
         <h3 class="ad-subhead">方法内核 · 从信号到立项的判定规则</h3>
-        <p class="ad-detail">四层架构的每一层都受同一套可核查规则约束。以下三组成立、排序与创新判据来自雷鸟作品页的完整方法论网页，是推理层把证据转化为决策时实际执行的门槛；任何一个环节未通过，候选即进入观察池或退回补充采集，不会向下游环节放行。</p>
+        <p class="ad-detail">推理层在把证据转化为决策时，执行一套明确的判定规则。以下三组判据来自雷鸟作品页的完整方法论网页，分别回答一个机会能否成立、优先级如何、是否构成真正的创新。任何一个环节没有通过，候选需求都会进入观察池，或者退回补充采集，不会继续向下游环节传递。</p>
         <div class="ad-focus">
           <div class="ad-focus__tier ad-focus__tier--core">
             <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">成立判定</span><span class="ad-focus__tier-sub">三项必要条件必须同时成立，任何一项未通过即不予立项</span></div>
@@ -991,7 +991,7 @@
             <ol class="ad-focus__list">
               <li class="ad-focus__item"><span class="ad-focus__idx">④</span><div class="ad-focus__body"><h4 class="ad-focus__title">十维加权评分</h4><p class="ad-focus__text">创新程度 15、市场机会 15、痛点强度 15、趋势增长 10、技术可行 9、竞争壁垒 9、单位经济 9、体验潜力 8、战略契合 5、执行风险 5，合计 100 分；维度得分为负责专家打分的平均值，综合分 = 维度贡献之和 ÷ 总权重 × 100。</p></div></li>
               <li class="ad-focus__item"><span class="ad-focus__idx">⑤</span><div class="ad-focus__body"><h4 class="ad-focus__title">分档与硬规则</h4><p class="ad-focus__text">综合分 90 以上进入优先档（固定 6 个），75–90 进功能需求清单，60–75 观察，60 以下淘汰；附加降级与一票否决独立生效，综合分不因权重调整而改变档位。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">创新三判据</h4><p class="ad-focus__text">人群具体（不接受泛称）、规模可核实（排除小众圈层）、解锁此前不成立的场景或改变关键机制，三项同时成立。已有功能的参数提升、换载体换入口、内部流程优化均不判为创新。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">创新三判据</h4><p class="ad-focus__text">创新需求要求人群具体（不接受泛称）、规模可核实（排除小众圈层），并且解锁了此前不成立的场景或改变了关键机制，三项条件同时成立。已有功能的参数提升、更换载体或入口、内部流程优化，都不判为创新。</p></div></li>
             </ol>
           </div>
         </div>
@@ -1001,7 +1001,7 @@
         <div class="ad-designs">
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">任务拆解</h4></div>
-            <p class="ad-design__text">机会发现横跨采集、推导、评审、撰写等多个职能，如果交由模型一次性完成，过程将难以控制，结论也无法逐环节复核。系统把这条链路固化为五步串行流程：数据研究、产品定义、专家评审、PRD 与 GTM 撰写、生成注入与发布。每个步骤在规格文档中声明输入、动作与验收标准，模型进入该步骤时才加载对应规则，把发挥范围限定在当前步骤的边界之内，同时避免无关规则造成干扰。流程定义见 specs/roadmap.md。</p>
+            <p class="ad-design__text">机会发现要同时处理采集、推导、评审、撰写等多个环节的职能，如果全部交给模型一次性完成，过程会失控，结论也无法逐环节复核。为此，系统把这条链路拆成五个串行步骤：数据研究、产品定义、专家评审、PRD 与 GTM 撰写、生成注入与发布。每个步骤在规格文档中写明输入、动作与验收标准，模型进入某一步时才加载该步骤对应的规则，发挥范围因此被限定在当前步骤之内，无关规则也不会造成干扰。流程定义见 specs/roadmap.md。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">约束落地</h4></div>
@@ -1009,25 +1009,25 @@
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">事实核验</h4></div>
-            <p class="ad-design__text">结论的可信度取决于事实是否经得起复核。系统设两条底线：已具备的能力不得表述为缺失，缺口必须说明核验方式与数据窗口；无可靠信源的需求不予立项。为杜绝自采自判，采集阶段由隔离子任务边采边核，只比对原文、不参与归纳；产出候选前须先枚举己方既有能力，命中即拦截（capability-hook.mjs）。</p>
+            <p class="ad-design__text">结论是否可信，取决于事实经不经得起复核。系统为此设了两条底线：凡是己方已经具备的能力，一律不得写成缺失，提出缺口时必须同时说明核验方式与数据窗口；没有可靠信源支撑的需求不予立项。为了避免自采自判，采集阶段由隔离子任务边采集边核验，只比对原文、不参与归纳；产出候选之前，系统会先枚举己方既有能力，一旦命中就立即拦截（capability-hook.mjs）。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">评测回归</h4></div>
-            <p class="ad-design__text">判断一个版本是否出现退步，系统采用逐题比对的方式裁决，而不是只看总分变化。评测资产分为两类：机器可裁决的确定性闸门（gates.json，覆盖格式、结构、引用、证据复用等），命中即阻断；真实历史判定案例（golden-cases.json）仅用于语义校准，不编造案例。每次改动都会与上一版逐题比对，任何一道题目由通过转为挂起即阻断发布，即使总分上升也不能豁免。</p>
+            <p class="ad-design__text">判断一个版本是否退步，系统采用逐题比对的方式，而不是只看总分变化。评测资产分为两类：一类是机器可直接裁决的确定性闸门（gates.json，覆盖格式、结构、引用、证据复用等），一旦命中就阻断发布；另一类是真实历史判定案例（golden-cases.json），只用于语义校准，不编造案例。每次改动都会与上一版逐题比对，任何一道题目由通过转为挂起就阻断发布，即使总分上升也不能豁免。</p>
           </article>
           <article class="ad-design">
             <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">迭代与泛化</h4></div>
-            <p class="ad-design__text">复盘机制内置于流程之中。同类错误一旦再次出现，系统会在当轮把它固化成机器检查并挂入闸门链，用现有数据实测确认能够复现，同时将这道检查转化为标准考题，防止同类问题在后续版本中复发。为支持跨主体复用，公司相关表述全部占位符化，更换客户时仅需替换数据文件；数据切片脚本按职责分工，改前备份、改后校验、失败可回滚。机器闸门仅在数据收口、重点确认、发布前三个节点全量执行，避免重复开销。</p>
+            <p class="ad-design__text">复盘机制内置于流程之中：同类错误一旦再次出现，系统会在当轮把它固化成机器检查并挂入闸门链，用现有数据实测确认能够复现，同时把这道检查转化为标准考题，防止同类问题在后续版本中复发。为了支持跨主体复用，公司相关的表述全部做了占位符化，更换客户时只需要替换数据文件；数据切片脚本按职责分工，改前备份、改后校验、失败可以回滚。机器闸门只在数据收口、重点确认、发布前三个节点全量执行，避免重复开销。</p>
           </article>
         </div>
 
         <h3 class="ad-subhead">系统判定顺序</h3>
         <div class="ad-tiers">
-          <div class="ad-tier ad-tier--hard"><div class="ad-tier__no">L1 · 代码强制</div><div class="ad-tier__name">机器闸门</div><div class="ad-tier__who">GT / VETO · 确定性检查</div><div class="ad-tier__text">格式、结构、引用完整性、占位符、硬编码、证据复用等确定性检查由机器直接裁决，命中即 ERROR 阻断发布，无需人工逐条核对。</div></div>
+          <div class="ad-tier ad-tier--hard"><div class="ad-tier__no">L1 · 代码强制</div><div class="ad-tier__name">机器闸门</div><div class="ad-tier__who">GT / VETO · 确定性检查</div><div class="ad-tier__text">格式、结构、引用完整性、占位符、硬编码、证据复用这类确定性检查由机器直接裁决，一旦命中就报 ERROR 并阻断发布，不需要人工逐条核对。</div></div>
           <div class="ad-tier"><div class="ad-tier__no">L2 · AI 裁判</div><div class="ad-tier__name">黄金用例</div><div class="ad-tier__who">GI · 语义校准</div><div class="ad-tier__text">机器只负责校验字段是否填写完整；人群规模、创新是否成立等语义层面的判断，由裁判对照真实历史案例裁决。评分主体与执行主体相互隔离，禁止执行者为自己评分。</div></div>
-          <div class="ad-tier"><div class="ad-tier__no">L3 · 人工检查点</div><div class="ad-tier__name">Top3 摘要确认</div><div class="ad-tier__who">人工判断检查点</div><div class="ad-tier__text">判定机会摘要是否值得推进；未通过即回产品定义重做，不接受回退，须回上游修正。</div></div>
+          <div class="ad-tier"><div class="ad-tier__no">L3 · 人工检查点</div><div class="ad-tier__name">Top3 摘要确认</div><div class="ad-tier__who">人工判断检查点</div><div class="ad-tier__text">人工判定机会摘要是否值得推进。确认未通过时，流程回到产品定义阶段重新执行，不允许绕过该检查点直接放行，只能回上游修正后重新提交。</div></div>
         </div>
-        <p class="ad-note">三层判定的顺序为代码强制、AI 裁判、人工检查点，优先级依次递减；任何前序环节未通过时，流程即被阻断，后序环节不再介入。</p>
+        <p class="ad-note">三层判定按代码强制、AI 裁判、人工检查点的顺序执行，前面的环节没有通过时，流程就会被阻断，后面的环节不再介入。</p>
 
       </div>
     </section>
