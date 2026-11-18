@@ -307,6 +307,47 @@
       0 4px 18px rgba(0,0,0,.55);}
   #honors .honor__level{letter-spacing:.18em;font-weight:600;}
   #honors .honor__title{font-weight:700;}
+
+  /* ===== 高级交互升级层（2026-11-18 · 独立可回滚，不动结构/文案/字体） ===== */
+  /* 1) 顶部阅读进度：细金线随滚动延展 */
+  #ux-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:1000;pointer-events:none;
+    transform:scaleX(0);transform-origin:0 50%;will-change:transform;
+    background:linear-gradient(90deg,var(--color-accent-deep),var(--color-accent),var(--color-accent-soft));
+    box-shadow:0 0 12px rgba(200,178,107,.55);}
+
+  /* 2) reveal 升级：位移 + 微缩放，比单纯淡入更有质感（覆盖 style.css 的同名类） */
+  .reveal{opacity:0;transform:translate3d(0,26px,0) scale(.99);
+    transition:opacity .85s var(--ease-out),transform .85s var(--ease-out);}
+  .reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);}
+
+  /* 3) 卡片：鼠标跟随柔光 + 微抬升 + 内描边，pointermove 由脚本设 --mx/--my */
+  .capability,.honor,.interest{position:relative;isolation:isolate;
+    transition:background .45s var(--ease-out),box-shadow .45s var(--ease-out),transform .45s var(--ease-out);}
+  .capability::before,.honor::before,.interest::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(200,178,107,.16),transparent 68%);
+    transition:opacity .5s var(--ease-out);}
+  .capability:hover,.honor:hover,.interest:hover{
+    background:rgba(200,178,107,.045);transform:translateY(-3px);
+    box-shadow:inset 0 0 0 1px rgba(200,178,107,.16),0 14px 34px rgba(0,0,0,.28);}
+  .capability:hover::before,.honor:hover::before,.interest:hover::before{opacity:1;}
+
+  /* 4) 复制成功提示（玻璃胶囊，克制不抢镜） */
+  #ux-toast{position:fixed;left:50%;bottom:42px;z-index:1100;pointer-events:none;
+    transform:translate(-50%,16px);opacity:0;padding:10px 22px;border-radius:999px;
+    border:1px solid rgba(200,178,107,.4);background:rgba(20,17,12,.82);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    color:var(--color-accent-soft);font:500 12px/1 var(--font-mono);letter-spacing:.1em;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    transition:opacity .3s var(--ease-out),transform .4s var(--ease-out);}
+  #ux-toast.is-shown{opacity:1;transform:translate(-50%,0);}
+
+  /* 5) 减少动效偏好：仅保留必要的淡入 */
+  @media (prefers-reduced-motion:reduce){
+    .reveal{transform:none;transition:opacity .3s ease;}
+    .capability:hover,.honor:hover,.interest:hover{transform:none;}
+    #ux-progress{transition:none;}
+  }
   </style>
 <style id="ai-deck-style">
 #ai-deck {
@@ -1583,6 +1624,95 @@
   }, { passive: true });
   scan();
   setTimeout(function(){ lazyBgs.forEach(function(pair){ var el=document.querySelector(pair[0]); if(el){el.__bgUrl=pair[1];paintBg(el);} }); }, 12000);
+})();
+</script>
+
+<script>
+/* ===== 高级交互升级层（2026-11-18 · 独立 IIFE，不改 js/main.js，可单独移除） ===== */
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1) 顶部阅读进度金线 */
+  var bar = document.createElement('div');
+  bar.id = 'ux-progress';
+  document.body.appendChild(bar);
+  var pTick = false;
+  function updateProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    bar.style.transform = 'scaleX(' + (p < 0 ? 0 : p > 1 ? 1 : p) + ')';
+    pTick = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (pTick) return;
+    pTick = true;
+    requestAnimationFrame(updateProgress);
+  }, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
+  /* 2) 卡片鼠标跟随柔光：rAF 节流写 CSS 变量，离开淡出 */
+  if (!reduce) {
+    document.querySelectorAll('.capability,.honor,.interest').forEach(function(card){
+      var raf = null, mx = 50, my = 50;
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        mx = e.clientX - r.left; my = e.clientY - r.top;
+        if (raf) return;
+        raf = requestAnimationFrame(function(){
+          card.style.setProperty('--mx', mx + 'px');
+          card.style.setProperty('--my', my + 'px');
+          raf = null;
+        });
+      }, { passive: true });
+    });
+  }
+
+  /* 3) 复制成功 toast：监听复制类元素的点击（与 main.js 的复制并行，只读不冲突） */
+  var toast = document.createElement('div');
+  toast.id = 'ux-toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-shown');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-shown'); }, 1700);
+  }
+  document.querySelectorAll('[data-copy],#copyEmail').forEach(function(el){
+    el.addEventListener('click', function(){ showToast('已复制到剪贴板'); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') showToast('已复制到剪贴板');
+    });
+  });
+
+  /* 4) 分组交错入场：同组 .reveal 依次递增 delay，避免整排同时出现 */
+  if (!reduce) {
+    document.querySelectorAll('.capabilities,.honors,.interests__grid,.contact__grid,.photo-grid').forEach(function(group){
+      var kids = Array.prototype.slice.call(group.children).filter(function(c){ return c.classList && c.classList.contains('reveal'); });
+      kids.forEach(function(c, i){
+        if (!c.style.transitionDelay) c.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+      });
+    });
+  }
+
+  /* 5) 灯箱开合质感：打开时给舞台一个轻微 scale 入场（不改变原有 is-open 逻辑） */
+  var modal = document.getElementById('modal');
+  var modalStage = document.getElementById('modal-stage');
+  if (modal && modalStage && !reduce) {
+    var obs = new MutationObserver(function(){
+      if (modal.classList.contains('is-open')) {
+        modalStage.animate(
+          [{ opacity: 0.4, transform: 'scale(.97)' }, { opacity: 1, transform: 'scale(1)' }],
+          { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' }
+        );
+      }
+    });
+    obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
 
