@@ -130,10 +130,15 @@
   #honors{background:
     linear-gradient(180deg, rgba(12,8,7,.45) 0%, rgba(12,8,7,.60) 100%),
     var(--lbg,none) center/cover;}
-  /* 联系区：文字密集，回归纯渐变底（照片让给其他区块），保持暖调不死黑 */
+  /* 联系区：深灰半透明毛玻璃（2026-11-18 用户要求，替代原近黑渐变，视觉不再死黑）。
+     半透明深灰透出 html 暖炭灰底 + backdrop-filter 毛玻璃，顶部细白边勾勒玻璃边界；
+     文字已带可继承的深色投影，在半透明深灰上依旧清晰。 */
   .contact{background:
-    linear-gradient(130deg, rgba(255,244,222,.06) 0%, rgba(255,244,222,0) 45%),
-    linear-gradient(155deg, #1e1710 0%, #13110d 100%);}
+    linear-gradient(130deg, rgba(255,244,222,.07) 0%, rgba(255,244,222,0) 48%),
+    linear-gradient(155deg, rgba(68,64,57,.60) 0%, rgba(47,44,39,.68) 100%);
+    -webkit-backdrop-filter:blur(20px) saturate(1.12);
+    backdrop-filter:blur(20px) saturate(1.12);
+    border-top:1px solid rgba(255,249,240,.14);}
   /* 防糊关键：背景图相对「视口」铺底（≈原生 1600×900，放大约 1.0 倍），
      禁止 cover 按超高区块高度放大（.works 高 1.7 万 px 会被放大 ~20 倍致糊）。
      fixed 让图片以原生像素贴合视口，长区块滚动时纹理保持清晰。 */
