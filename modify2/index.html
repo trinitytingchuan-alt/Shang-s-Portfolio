@@ -265,6 +265,15 @@
   /* 图片预览框：全屏遮罩与角标一律半透明毛玻璃，禁纯黑块（style.css 的黑底只在此页覆盖） */
   .modal{background:rgba(18,15,12,.58);-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);}
   .work__zoom{background:rgba(28,24,20,.52);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,249,240,.32);}
+
+  /* ===== 文字可读性：摄影杂色背景上统一加深色投影（2026-11-18） =====
+     text-shadow 可继承：在 .main 根上设一次，标题/导语/正文/标签/序号全部自动获得，
+     近距硬影勾出字形、远距柔影把字从背景色块托起。侧栏为纯深色底无杂色，不参与。 */
+  .main{text-shadow:0 1px 2px rgba(0,0,0,.92),0 2px 12px rgba(0,0,0,.58);}
+  /* hover 态在深色投影之上叠加既有金色微光，避免只留发光而发虚（同优先级后写覆盖） */
+  .section__title:hover,.work__title:hover{text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 12px rgba(0,0,0,.55),0 0 14px rgba(200,178,107,.4);}
+  a:hover{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(200,178,107,.38);}
+  [data-copy]:hover,[data-copy].is-copied{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(200,178,107,.45);}
   </style>
 <style id="ai-deck-style">
 #ai-deck {
