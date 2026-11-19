@@ -102,9 +102,12 @@
   #stage-kuaishou{background:
     linear-gradient(180deg, rgba(8,8,6,.42) 0%, rgba(8,8,6,.62) 100%),
     var(--lbg,none) 40% center/cover;}
+  /* 新品发现底图：按区块高度铺满（放大约 1.49 倍，不糊），随内容滚动，
+     从图片顶部一路浏览到底部；竖图宽度按比例居中裁切两侧 */
   #stage-ai{background:
     linear-gradient(180deg, rgba(28,30,29,.55) 0%, rgba(20,22,21,.68) 100%),
-    var(--lbg,none) center bottom/cover;}
+    var(--lbg,none) center top/auto 100% no-repeat;
+    background-color:#242628;}
   #stage-bgy{background:
     linear-gradient(180deg, rgba(7,8,9,.44) 0%, rgba(7,8,9,.62) 100%),
     var(--lbg,none) center 35%/cover;}
@@ -151,6 +154,8 @@
      fixed 让图片以原生像素贴合视口，长区块滚动时纹理保持清晰。 */
   #about,.works,#stage-anker,#stage-kuaishou,#stage-ai,#stage-bgy,#stage-project,#interests,#honors{
     background-attachment:fixed;}
+  /* 新品发现系统底图随区块滚动：从图片顶部翻阅到底部，不固定于视口 */
+  #stage-ai{background-attachment:scroll;}
 
   /* ===== 全宽铺满：除左侧导航栏外，所有区块背景铺满视口宽（消灭黑边） =====
      ① main 直属区块解除 max-width（内容仍限宽保持版式）；
