@@ -1681,6 +1681,46 @@
   window.addEventListener('resize', onScroll);
   update();
 })();
+
+/* 新品发现四个子项导航顺滑跳转（主侧栏子项 + AI Deck 内部导航）：
+   远距离先瞬时落到目标前一屏，再做一次短距离平滑滚动，避免飞越整页的顿挫感。
+   用 document capture 先于 main.js 的链接处理器，避免重复滚动。 */
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var OFFSET = 24;
+  function goTo(el){
+    if (!el) return;
+    var y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - OFFSET);
+    var dist = Math.abs(y - window.scrollY);
+    if (reduce || dist < window.innerHeight * 1.25) {
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var pre = Math.max(0, y - Math.round(window.innerHeight * 0.85));
+    // 全局 html{scroll-behavior:smooth} 会把普通 scrollTo 也变平滑，
+    // 这里必须显式 instant 才能真正瞬时落到目标前一屏
+    var prev = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, pre);
+    document.documentElement.style.scrollBehavior = prev;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }); });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('.sidebar__nav-sub-link[data-group="ai"], .ad-sidebar__nav-link') : null;
+    if (!a) return;
+    var id = a.getAttribute('data-target') || (a.getAttribute('href') || '').replace('#', '');
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var sb = document.querySelector('.sidebar'); if (sb) sb.classList.remove('is-open');
+    var ad = document.getElementById('ad-sidebar'); if (ad) ad.classList.remove('ad-is-open');
+    goTo(el);
+  }, true);
+})();
 </script>
 
 <script>
