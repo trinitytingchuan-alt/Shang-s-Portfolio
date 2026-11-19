@@ -48,7 +48,15 @@
   ::selection{background:var(--color-accent);color:#080807;}
   a:hover{color:var(--color-accent-soft);}
   .main,.sidebar{position:relative;z-index:1;}
-  .sidebar{background:var(--color-bg-soft);border-right:1px solid var(--color-line);}
+  /* 左侧导航（2026-11-19）：与联系区同款苹果风深灰毛玻璃，不透明度与模糊加强，去死黑 */
+  .sidebar{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(155deg, rgba(64,64,68,.86) 0%, rgba(34,35,40,.92) 100%);
+    -webkit-backdrop-filter:blur(36px) saturate(1.6);
+    backdrop-filter:blur(36px) saturate(1.6);
+    border-right:1px solid rgba(255,255,255,.38);
+    box-shadow:inset 1px 0 0 rgba(255,255,255,.20), inset -1px 0 0 rgba(255,255,255,.08), 0 0 30px rgba(0,0,0,.2);}
   @media(min-width:901px){
     .layout{grid-template-columns:1fr;}
     .sidebar{position:fixed;top:0;left:0;width:var(--sidebar-width);height:100vh;overflow-y:auto;z-index:100;}
