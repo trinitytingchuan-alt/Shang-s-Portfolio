@@ -55,7 +55,7 @@
       linear-gradient(155deg, rgba(64,64,68,.86) 0%, rgba(34,35,40,.92) 100%);
     -webkit-backdrop-filter:blur(36px) saturate(1.6);
     backdrop-filter:blur(36px) saturate(1.6);
-    border-right:1px solid rgba(255,255,255,.38);
+    border-right:0;
     box-shadow:inset 1px 0 0 rgba(255,255,255,.20), inset -1px 0 0 rgba(255,255,255,.08), 0 0 30px rgba(0,0,0,.2);}
   @media(min-width:901px){
     .layout{grid-template-columns:1fr;}
@@ -443,6 +443,18 @@
     #ai-deck .ad-layout{flex-direction:column;}
     #ai-deck .ad-sidebar{position:relative;width:100%;border-right:none;border-bottom:1px solid var(--color-line);height:auto;}
   }
+  /* ===== 棱镜流光边（2026-11-19 示范：先做左侧导航栏） =====
+     独立 fixed 元素，不随内容滚动、不改动既有 border/box-shadow；
+     首尾同色的五彩渐变循环滚动 + 外侧模糊光晕，模拟苹果玻璃边缘的彩色流光。 */
+  #prism-edge{position:fixed;top:0;left:var(--sidebar-width);width:2px;height:100vh;z-index:101;pointer-events:none;}
+  #prism-edge::before,#prism-edge::after{content:"";position:absolute;background:linear-gradient(180deg,
+      #ff4d6d 0%,#ffb84d 17%,#5ce1a6 34%,#4facfe 51%,#b06ab3 68%,#ff4d6d 85%,#ff4d6d 100%);
+    background-size:100% 400%;animation:prism-flow 9s linear infinite;}
+  #prism-edge::before{inset:0;}
+  #prism-edge::after{left:-4px;top:0;width:10px;height:100%;filter:blur(6px);opacity:.55;}
+  @keyframes prism-flow{0%{background-position:0 0}100%{background-position:0 400%}}
+  @media(max-width:900px){#prism-edge{display:none;}}
+  @media(prefers-reduced-motion:reduce){#prism-edge::before,#prism-edge::after{animation:none;background-position:0 50%;}}
 </style>
 </head>
 <body>
@@ -1820,5 +1832,7 @@
 })();
 </script>
 
+<!-- 棱镜流光边：左侧导航栏右缘的五彩流光（fixed，覆盖所有滚动状态） -->
+<div id="prism-edge" aria-hidden="true"></div>
 </body>
 </html>
