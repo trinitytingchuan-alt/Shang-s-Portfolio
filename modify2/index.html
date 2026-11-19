@@ -102,11 +102,12 @@
   #stage-kuaishou{background:
     linear-gradient(180deg, rgba(8,8,6,.42) 0%, rgba(8,8,6,.62) 100%),
     var(--lbg,none) 40% center/cover;}
-  /* 新品发现底图：按区块高度铺满（放大约 1.49 倍，不糊），随内容滚动，
-     从图片顶部一路浏览到底部；竖图宽度按比例居中裁切两侧 */
+  /* 新品发现底图：宽度精确=区块宽（100% auto，不按高度铺满、不裁切），
+     用 fixed 承载保证任一时刻都覆盖视口；JS 视差随滚动把图片从顶部移到底部，
+     滚完整段模块时整图展示完（见文末 .ai-bg-parallax 脚本） */
   #stage-ai{background:
     linear-gradient(180deg, rgba(28,30,29,.55) 0%, rgba(20,22,21,.68) 100%),
-    var(--lbg,none) center top/auto 100% no-repeat;
+    var(--lbg,none) center top/100% auto no-repeat fixed;
     background-color:#242628;}
   #stage-bgy{background:
     linear-gradient(180deg, rgba(7,8,9,.44) 0%, rgba(7,8,9,.62) 100%),
@@ -154,8 +155,6 @@
      fixed 让图片以原生像素贴合视口，长区块滚动时纹理保持清晰。 */
   #about,.works,#stage-anker,#stage-kuaishou,#stage-ai,#stage-bgy,#stage-project,#interests,#honors{
     background-attachment:fixed;}
-  /* 新品发现系统底图随区块滚动：从图片顶部翻阅到底部，不固定于视口 */
-  #stage-ai{background-attachment:scroll;}
 
   /* ===== 全宽铺满：除左侧导航栏外，所有区块背景铺满视口宽（消灭黑边） =====
      ① main 直属区块解除 max-width（内容仍限宽保持版式）；
@@ -1651,6 +1650,36 @@
   }, { passive: true });
   scan();
   setTimeout(function(){ lazyBgs.forEach(function(pair){ var el=document.querySelector(pair[0]); if(el){el.__bgUrl=pair[1];paintBg(el);} }); }, 12000);
+})();
+
+/* 新品发现底图视差：图片按宽度铺满（100% auto），随区块滚动把背景位置
+   从图片顶部线性推到底部；滚完整段时整张图恰好展示完。fixed 承载保证全程有图。 */
+(function(){
+  'use strict';
+  var el = document.getElementById('stage-ai');
+  if (!el || !el.style) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var rect = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom < 0 || rect.top > vh) return;
+    // fixed 背景下定位区域是视口：图片宽度=视口宽，图高=视口宽 × (源图高/宽)
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var imgH = vw * (4000 / 2250);
+    var travel = Math.max(0, imgH - vh);          // 图片相对视口可移动的距离
+    var span = Math.max(1, rect.height - vh);      // 区块可滚动的距离
+    // 区块顶部从进入视口到滚出视口的进度 0..1
+    var p = (-rect.top) / span;
+    if (p < 0) p = 0; else if (p > 1) p = 1;
+    var y = -travel * p;                          // 从图顶(0)推到图底(-travel)
+    el.style.backgroundPosition = 'center ' + (reduce ? 0 : y) + 'px';
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 
