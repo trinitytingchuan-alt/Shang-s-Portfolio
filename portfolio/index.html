@@ -443,18 +443,26 @@
     #ai-deck .ad-layout{flex-direction:column;}
     #ai-deck .ad-sidebar{position:relative;width:100%;border-right:none;border-bottom:1px solid var(--color-line);height:auto;}
   }
-  /* ===== 棱镜流光边（2026-11-19 示范：先做左侧导航栏） =====
-     独立 fixed 元素，不随内容滚动、不改动既有 border/box-shadow；
-     首尾同色的五彩渐变循环滚动 + 外侧模糊光晕，模拟苹果玻璃边缘的彩色流光。 */
-  #prism-edge{position:fixed;top:0;left:var(--sidebar-width);width:2px;height:100vh;z-index:101;pointer-events:none;}
-  #prism-edge::before,#prism-edge::after{content:"";position:absolute;background:linear-gradient(180deg,
-      #ff4d6d 0%,#ffb84d 17%,#5ce1a6 34%,#4facfe 51%,#b06ab3 68%,#ff4d6d 85%,#ff4d6d 100%);
-    background-size:100% 400%;animation:prism-flow 9s linear infinite;}
-  #prism-edge::before{inset:0;}
-  #prism-edge::after{left:-4px;top:0;width:10px;height:100%;filter:blur(6px);opacity:.55;}
-  @keyframes prism-flow{0%{background-position:0 0}100%{background-position:0 400%}}
+  /* ===== 棱镜玻璃包边（2026-11-19 示范：先做左侧导航栏） =====
+     整个侧栏四周的透明多色玻璃描边：四角色光同时存在、不同边不同颜色，
+     轻微明灭闪烁（不流动变色）；用 padding+mask 只保留边缘一圈，不遮挡内容。 */
+  #prism-edge{
+    position:fixed;top:0;left:0;width:var(--sidebar-width);height:100vh;
+    z-index:101;pointer-events:none;
+    padding:1.2px;
+    background:conic-gradient(from 210deg at 50% 50%,
+      rgba(255,120,170,.75), rgba(255,205,120,.65),
+      rgba(120,230,190,.7), rgba(110,180,255,.8),
+      rgba(185,140,255,.7), rgba(255,120,170,.75));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    animation:prism-breathe 6s ease-in-out infinite;}
+  @keyframes prism-breathe{0%,100%{opacity:.55}50%{opacity:.95}}
   @media(max-width:900px){#prism-edge{display:none;}}
-  @media(prefers-reduced-motion:reduce){#prism-edge::before,#prism-edge::after{animation:none;background-position:0 50%;}}
+  @media(prefers-reduced-motion:reduce){#prism-edge{animation:none;opacity:.75;}}
+  /* 侧栏滚动条隐藏（用户嫌竖线丑；内容仍可正常滚动） */
+  .sidebar{scrollbar-width:none;-ms-overflow-style:none;}
+  .sidebar::-webkit-scrollbar{display:none;width:0;height:0;}
 </style>
 </head>
 <body>
