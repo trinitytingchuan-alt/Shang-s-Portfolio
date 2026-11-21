@@ -988,96 +988,96 @@
           <h2 class="ad-page__title">AI 构建思路与约束能力</h2>
           <span class="ad-page__title-en">System Construction &amp; Guardrails</span>
         </header>
-        <p class="ad-lede">这一页讲 AI 系统自身如何被工程化，与具体行业的需求推导方法分开建设。业务方法回答怎样发现一个好需求，系统建设回答怎样让 AI 稳定、可查、不重复犯错地工作。整套系统把一次性的模型对话改造成可复用、可审计、可演进的工程链路：架构分层让能力边界清晰，约束从文字落成机器可执行的检查，事实与结论沿可回溯的强度链传递，每轮运行的结果回流为系统记忆。下面按构建、推导、记忆三条逻辑展开。</p>
+        <p class="ad-lede">这个页面讲这套 AI 系统本身是怎么搭起来的，和前面那套需求发现方法是两回事。需求发现方法回答怎么找出一个值得做的产品，这里回答怎么让 AI 按同一套规矩干活、每次结果一致、错了能查到原因。整套系统分四层，每层只管自己的事，层与层之间用固定的数据接口传递；规则写下来以后，能交给机器判断的就直接做成检查，机器判断不了的留给裁判和人；每跑完一轮，结果和教训都存起来给下一轮用。下面按构建、推导、记忆三部分说明。</p>
 
-        <h3 class="ad-subhead">四层架构 · 能力边界的划分</h3>
+        <h3 class="ad-subhead">四层架构 · 每层做什么</h3>
         <div class="ad-arch">
-          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · 上下文 CONTEXT</div><div class="ad-arch__name">定向接入与字段校验</div><div class="ad-arch__desc">按对象属性与信号类型决定接入哪些渠道、采什么、如何核验，字段不完整的信号不进入下一步。<b>职责边界 · 这是系统唯一连接外部世界的环节，接入结果随查询与时间波动，因此事实必须先于结论进入系统。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · 推理 REASON</div><div class="ad-arch__name">受约束的结论生成</div><div class="ad-arch__desc">信息逐层收敛成结论，每一步的强度不得超过支撑它的最弱证据；判定由彼此独立的角色并行完成，执行者与评分者分离。<b>职责边界 · 推断与证据严格绑定，每条结论都能回指到来源，孤证只能记为假设。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · 行动 ACT</div><div class="ad-arch__name">可校验的产物固化</div><div class="ad-arch__desc">把结论整理成文档与页面，发布前由统一闸门链逐项核验，任一关键检查不通过即阻断。<b>职责边界 · 全部确定性检查在发布前完成，产物不能绕过校验规则。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · 记忆 MEMORY</div><div class="ad-arch__name">跨会话的资产沉淀</div><div class="ad-arch__desc">把事实、契约、方法论与教训分层保存，供后续运行复用；同类错误一旦复现即转化为机器检查，防止再次发生。<b>职责边界 · 事实只有一个来源，任何主体在任何时间重跑都得到一致结果。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · 上下文 CONTEXT</div><div class="ad-arch__name">接入和核对信息</div><div class="ad-arch__desc">按对象属性决定接哪些渠道、采什么、怎么核对，字段不全的信号不进下一步。<b>职责边界 · 只有这一层接触外部，结果会随查询和时间变化，所以先拿到事实再下结论。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · 推理 REASON</div><div class="ad-arch__name">从证据推出结论</div><div class="ad-arch__desc">信息逐层收敛成结论，一句话能说多强，取决于支撑它最弱的证据。判定由独立角色并行做，写结果的人不给自己打分。<b>职责边界 · 每条结论都能找到出处，只有一个来源的只能记为假设。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · 行动 ACT</div><div class="ad-arch__name">产出并检查</div><div class="ad-arch__desc">把结论整理成文档和页面，发布前统一过一遍检查，关键项没过就不发。<b>职责边界 · 能机械判断的检查全在发布前做完，产物不能跳过。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · 记忆 MEMORY</div><div class="ad-arch__name">保存和复用</div><div class="ad-arch__desc">把事实、规则、方法和教训分开存好，下一轮直接拿来用。同一个错出现第二次，就做成一道检查。<b>职责边界 · 事实只存一份，谁来跑、什么时候跑，结果都一样。</b></div></div>
         </div>
         <div class="ad-boundary">
-          <div class="ad-boundary__seg"><b>开放环节 · 上下文接入</b>外部信息随查询方式、时段与平台状态变化，系统靠固定时间窗、多来源交叉与来源留痕让它可用、可查。</div>
-          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>确定性环节 · 接入之后</b>事实一旦落定，同一批输入无论何时重跑、由谁执行，产物保持一致，由闸门链强制保障。</div>
+          <div class="ad-boundary__seg"><b>接入 · 结果会变</b>外部信息随查询词、时段和平台状态变化，系统用固定时间窗、多个来源交叉、保留出处来处理。</div>
+          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>接入之后 · 结果固定</b>事实定下来以后，同一批输入谁来跑、什么时候跑，产物都一样，由检查链保证。</div>
         </div>
 
-        <h3 class="ad-subhead">构建逻辑 · 三条核心机制</h3>
-        <p class="ad-detail">系统能否长期稳定，取决于三件事：上下文怎么组织、约束怎么生效、错误怎么变成能力。这三条机制贯穿所有步骤，让输出可复现、规则不空转、同类问题不再重犯。</p>
+        <h3 class="ad-subhead">构建 · 怎么把系统搭起来</h3>
+        <p class="ad-detail">搭这套系统先要解决三个问题：信息放哪里、规则怎么落地、检查设在哪。这三件事定下来，后面每一步都按同一套办法做。</p>
         <div class="ad-focus">
           <div class="ad-focus__tier ad-focus__tier--core">
-            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">上下文工程</span><span class="ad-focus__tier-sub">单一真源加按需加载，让每一次运行拿到刚好够用的信息</span></div>
+            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">信息怎么组织</span><span class="ad-focus__tier-sub">每样东西只在一处维护，用到时才拿，不要一次塞满</span></div>
             <ol class="ad-focus__list">
-              <li class="ad-focus__item"><span class="ad-focus__idx">①</span><div class="ad-focus__body"><h4 class="ad-focus__title">单一真源</h4><p class="ad-focus__text">规则、数据、界面各只在一个位置维护，其余地方通过引用对齐。更换服务对象时只替换数据，架构与界面保持稳定，避免多处口径各自漂移。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">②</span><div class="ad-focus__body"><h4 class="ad-focus__title">渐进披露</h4><p class="ad-focus__text">日常步骤只加载完成当前任务必需的规则，完整原理按需深入。既控制上下文膨胀，也保证关键约束在需要时被准确激活。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">③</span><div class="ad-focus__body"><h4 class="ad-focus__title">数据与界面隔离</h4><p class="ad-focus__text">展示内容由数据注入生成，界面结构固定，产出可以整体重建。人工不直接改产物，避免临时修补积累成不可复现的差异。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">①</span><div class="ad-focus__body"><h4 class="ad-focus__title">只留一份</h4><p class="ad-focus__text">规则、数据、页面各只在一个地方维护，别处引用它。换服务对象时只换数据，架构和页面不动，不会出现几处说法对不上。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">②</span><div class="ad-focus__body"><h4 class="ad-focus__title">用到才加载</h4><p class="ad-focus__text">一步只加载这步需要的规则，需要细看原理时再展开。上下文不会越堆越大，关键规则在该出现的时候能出现。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">③</span><div class="ad-focus__body"><h4 class="ad-focus__title">数据和页面分开</h4><p class="ad-focus__text">页面内容由数据生成，页面结构固定。要改产出就改数据再重新生成，不直接改页面，免得留下对不上的地方。</p></div></li>
             </ol>
           </div>
           <div class="ad-focus__tier ad-focus__tier--supp">
-            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">约束与安全</span><span class="ad-focus__tier-sub">要求先登记，再按可靠程度分层落地，每条约束都有裁决方</span></div>
+            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">规则怎么落地</span><span class="ad-focus__tier-sub">先写清楚谁执行、谁裁决，再交给合适的角色去做</span></div>
             <ol class="ad-focus__list">
-              <li class="ad-focus__item"><span class="ad-focus__idx">④</span><div class="ad-focus__body"><h4 class="ad-focus__title">约束代码化</h4><p class="ad-focus__text">确定性检查由机器直接拦截，需要判断的交由裁判与人工，并要求写明每条约束的执行者与裁决方式。要求升格为强制检查的条件也预先写清。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑤</span><div class="ad-focus__body"><h4 class="ad-focus__title">隔离裁决</h4><p class="ad-focus__text">评分由彼此独立的角色并行完成，裁判不参与产出，产出者不为自己打分；发现回退时回到直接上游修正。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">少而准的闸门</h4><p class="ad-focus__text">闸门只设在数据收口、关键确认、发布前几个节点，避免逐步重复校验拖慢流程。首轮规则设准，比事后反复检查更重要。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">④</span><div class="ad-focus__body"><h4 class="ad-focus__title">能判的交给代码</h4><p class="ad-focus__text">格式、结构、引用这类能机械判断的规则写成检查直接跑。需要人看的交给裁判和人。每条规则写明谁执行、谁裁决，以及什么时候从提醒升成强制检查。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">⑤</span><div class="ad-focus__body"><h4 class="ad-focus__title">评分和产出分开</h4><p class="ad-focus__text">评分由独立角色并行做，裁判不写产出，写产出的不给自己打分。打分不通过就回到上一步改。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">只在关键处设检查</h4><p class="ad-focus__text">检查放在数据收口、重点确认、发布前这几个点，不在每一步重复跑。规则一开始就定准，比事后一遍遍查更省事。</p></div></li>
             </ol>
           </div>
         </div>
 
-        <h3 class="ad-subhead">推导逻辑 · 让每一步都站得住</h3>
+        <h3 class="ad-subhead">推导 · 从证据走到结论</h3>
         <div class="ad-designs">
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">强度继承</h4></div>
-            <p class="ad-design__text">每句话的结论强度由支撑它的最弱证据决定。证据不足时降低表述强度，不抬高证据等级，避免把孤立信号写成确定结论。</p>
+            <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">结论跟着证据走</h4></div>
+            <p class="ad-design__text">一句话能说多强，由支撑它的最弱证据决定。证据不够就把话说得保守些，单个来源只写成假设。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">对象同一性</h4></div>
-            <p class="ad-design__text">同一结论在需求、评分、文档、页面之间用固定标识回指，禁止靠位置或标题相近推断，避免跨环节错配。</p>
+            <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">同一个东西用同一个编号</h4></div>
+            <p class="ad-design__text">需求、评分、文档、页面里指的是同一件事时，用同一个编号对齐，不靠名字相不像去猜。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">任务拆解</h4></div>
-            <p class="ad-design__text">把整条链路拆成边界清楚的串行阶段，每阶段写明输入、动作与验收标准。模型进入某阶段才加载对应规则，发挥范围限定在该阶段内，过程可逐环节复核。</p>
+            <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">分阶段做</h4></div>
+            <p class="ad-design__text">整条链路切成前后相接的阶段，每段写清输入、做什么、做到什么算完。模型进入哪段才加载哪段的规则。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">事实核验</h4></div>
-            <p class="ad-design__text">核验由只读原始材料的独立环节执行，不参与归纳，避免自采自判。候选产出前先枚举已有能力，命中即拦截，防止把已有能力当作新结论。</p>
+            <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">单独核对事实</h4></div>
+            <p class="ad-design__text">核对由只读原始材料的人做，不参与后面的归纳。产出候选前先列一遍已有的能力，命中就不算新机会。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">记忆回流</h4></div>
-            <p class="ad-design__text">每轮运行的结论、核验结果与基线哈希回流到记忆层，成为下一轮的先验。系统因此能跨会话积累，而不是每次从零开始。</p>
+            <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">把结果带到下一轮</h4></div>
+            <p class="ad-design__text">每轮跑完把结论、核对结果和版本标记存进记忆层，下一轮从这些开始，不用每次重来。</p>
           </article>
         </div>
 
-        <h3 class="ad-subhead">记忆逻辑 · 让系统越用越可靠</h3>
+        <h3 class="ad-subhead">记忆 · 存什么、怎么用</h3>
         <div class="ad-designs">
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">结构化蒸馏</h4></div>
-            <p class="ad-design__text">每轮结束把关键信息整理成结构化事实保存，不做原始对话的堆积，保证跨会话可检索、可复用。</p>
+            <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">存结论，不存聊天</h4></div>
+            <p class="ad-design__text">每轮结束把关键信息整理成结构化记录存好，原始对话不堆进去，下次能直接查到、直接用。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">反思留痕</h4></div>
-            <p class="ad-design__text">每次改动记录触发原因、修复方式与教训，形成可追溯的演进轨迹，让系统知道每一次调整为什么发生。</p>
+            <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">记下为什么改</h4></div>
+            <p class="ad-design__text">每次改动记下是什么触发的、怎么改的、学到什么，攒成一条能追溯的线。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">错误转为检查</h4></div>
-            <p class="ad-design__text">同类错误第二次出现时，必须当场建立机器检查，并用真实数据验证能够复现。只写进文档提醒，不算完成防复发。</p>
+            <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">同一个错犯两次就加检查</h4></div>
+            <p class="ad-design__text">同类错误第二次出现，当场做成机器检查，用真实数据试一遍确认能拦住。只在文档里写一句提醒不算解决。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">逐题回归</h4></div>
-            <p class="ad-design__text">评测资产分为机器裁决的确定性检查与历史真实判定案例。每次改动与上一版逐题比对，任一题目由通过转为挂起即阻断，总分上升不能豁免。</p>
+            <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">逐题比对</h4></div>
+            <p class="ad-design__text">评测分两类，机器能判的检查，和历史真实案例。每次改动跟上一版逐题比，有一题从过变成不过就不发，总分涨了也不行。</p>
           </article>
           <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">跨主体同步</h4></div>
-            <p class="ad-design__text">多个执行主体共改一套系统时，规则只写在一处，决策写进文件并随改动提交，不留在会话记忆里，保证每个主体看到同一版本。</p>
+            <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">多人共用一套规则</h4></div>
+            <p class="ad-design__text">多人一起改时，规则只写一份，决定写进文件随改动提交，不留在个人会话里，大家看到的都是同一版。</p>
           </article>
         </div>
 
-        <h3 class="ad-subhead">质量治理 · 三层判定顺序</h3>
+        <h3 class="ad-subhead">检查顺序 · 先机器后人工</h3>
         <div class="ad-tiers">
-          <div class="ad-tier ad-tier--hard"><div class="ad-tier__no">第一层 · 代码强制</div><div class="ad-tier__name">确定性检查</div><div class="ad-tier__who">机器裁决 · 命中即阻断</div><div class="ad-tier__text">格式、结构、引用完整性、数量口径这类能机械判断的规则由代码统一执行，命中即阻断发布，保证原则不可绕过。</div></div>
-          <div class="ad-tier"><div class="ad-tier__no">第二层 · 裁判校准</div><div class="ad-tier__name">语义判定</div><div class="ad-tier__who">案例对照 · 评分隔离</div><div class="ad-tier__text">需要理解的判断对照历史真实案例裁决，评分与执行分离。机器只核字段是否齐全，语义对错交由裁判，避免用分数掩盖问题。</div></div>
-          <div class="ad-tier"><div class="ad-tier__no">第三层 · 人工确认</div><div class="ad-tier__name">关键检查点</div><div class="ad-tier__who">最少节点 · 不通过即回退</div><div class="ad-tier__text">人工确认只设在最关键的少数节点，未通过时回到直接上游重做，不允许绕过检查点放行。</div></div>
+          <div class="ad-tier ad-tier--hard"><div class="ad-tier__no">第一层 · 代码</div><div class="ad-tier__name">能判的先判</div><div class="ad-tier__who">机器执行 · 不过就停</div><div class="ad-tier__text">格式、结构、引用、数量口径这类能机械判断的规则由代码执行，命中就不发，谁也绕不过。</div></div>
+          <div class="ad-tier"><div class="ad-tier__no">第二层 · 裁判</div><div class="ad-tier__name">需要理解的判断</div><div class="ad-tier__who">对照案例 · 评分分开</div><div class="ad-tier__text">需要人理解的判断对照历史真实案例来定。机器只核字段全不全，对错由裁判判断，评分和产出分开。</div></div>
+          <div class="ad-tier"><div class="ad-tier__no">第三层 · 人工</div><div class="ad-tier__name">少数关键点</div><div class="ad-tier__who">不过就退回</div><div class="ad-tier__text">人工确认只放在少数关键点，没过就回到上一步重做，不能跳过。</div></div>
         </div>
-        <p class="ad-note">三层判定顺序固定为代码强制、裁判校准、人工确认。前一层未通过时流程即被阻断，后一层不介入；判定顺序不得倒置。</p>
+        <p class="ad-note">三层按顺序来：代码先跑能判的，再交给裁判看语义，最后人确认关键点。上一层没过就停下来，下一层不开始。</p>
 
       </div>
     </section>
