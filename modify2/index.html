@@ -273,6 +273,31 @@
   .ai-deck{display:block;width:100%;height:940px;border:0;}
   .btn,.hero__cta{border:1px solid var(--color-line);transition:border-color .3s,box-shadow .3s,color .3s;}
   .btn:hover,.hero__cta:hover{border-color:var(--color-accent);box-shadow:0 0 18px rgba(200,178,107,.25);color:var(--color-accent-soft);}
+  /* AI 作品区块 · 右侧竖向入口（深灰磨砂 · 流光金边） */
+  .ai-float-cta{position:fixed;right:20px;top:50%;transform:translateY(-50%) translateX(16px);z-index:60;
+    width:80px;padding:0;color:var(--color-accent);text-shadow:0 1px 2px rgba(0,0,0,.6);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .35s,transform .45s var(--ease-out);}
+  .ai-float-cta.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%) translateX(0);}
+  .ai-float-cta__glass{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:336px;padding:30px 0;border-radius:20px;overflow:hidden;background:transparent;
+    -webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);}
+  .ai-float-cta__glass::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:240%;aspect-ratio:1;pointer-events:none;
+    background:conic-gradient(from 0deg,transparent 0deg,rgba(200,178,107,.15) 28deg,rgba(224,204,140,.95) 58deg,rgba(200,178,107,.15) 88deg,transparent 120deg,transparent 360deg);
+    animation:ai-gold-flow 6s linear infinite;}
+  .ai-float-cta__glass::after{content:"";position:absolute;z-index:1;inset:1px;border-radius:19px;pointer-events:none;
+    background:linear-gradient(155deg,rgba(72,72,76,.82) 0%,rgba(42,43,47,.88) 60%,rgba(30,31,35,.92) 100%);
+    -webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);}
+  .ai-float-cta__glass > *{position:relative;z-index:2;}
+  .ai-float-cta__txt{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.22em;
+    font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.15;color:var(--color-accent);
+    text-shadow:0 1px 3px rgba(0,0,0,.55);}
+  .ai-float-cta:hover .ai-float-cta__glass::after{background:linear-gradient(155deg,rgba(82,82,86,.86),rgba(38,39,43,.94));}
+  .ai-float-cta:hover .ai-float-cta__glass::before{animation-duration:2.6s;}
+  @keyframes ai-gold-flow{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+  @media(prefers-reduced-motion:reduce){.ai-float-cta__glass::before{animation:none;transform:translate(-50%,-50%) rotate(45deg);}}
+  @media(max-width:900px){.ai-float-cta{right:10px;width:58px;} .ai-float-cta__glass{min-height:250px;padding:22px 0;} .ai-float-cta__txt{font-size:14px;}}
   /* 全文邮箱/电话：点击复制（与侧栏邮箱一致） */
   [data-copy]{cursor:pointer;transition:color .2s,text-shadow .2s;}
   [data-copy]:hover{color:var(--color-accent);text-shadow:0 0 10px rgba(200,178,107,.35);}
@@ -513,9 +538,8 @@
             </a>
             <ol class="sidebar__nav-sub">
               <li><a class="sidebar__nav-sub-link" href="#ad-p1" data-target="ad-p1" data-group="ai">作品概览</a></li>
-              <li><a class="sidebar__nav-sub-link" href="#ad-p2" data-target="ad-p2" data-group="ai">推导与设计</a></li>
-              <li><a class="sidebar__nav-sub-link" href="#ad-p3" data-target="ad-p3" data-group="ai">AI 构建与约束</a></li>
-              <li><a class="sidebar__nav-sub-link" href="#ad-p4" data-target="ad-p4" data-group="ai">需求分析文档</a></li>
+              <li><a class="sidebar__nav-sub-link" href="#ad-p2" data-target="ad-p2" data-group="ai">AI 的架构设计</a></li>
+              <li><a class="sidebar__nav-sub-link" href="#ad-p3" data-target="ad-p3" data-group="ai">需求分析文档</a></li>
             </ol>
           </li>
 
@@ -643,7 +667,7 @@
 
       <!-- ① 简介 -->
       <div class="about__copy">
-        <p>我是尚文蜓，保研暨南大学金融科技硕士、辽宁大学金融学本科双一流专业。中共党员，连续两年获国家励志奖学金，获全国大学生数学建模竞赛省一等奖。</p>
+        <p>保研暨南大学金融科技硕士、辽宁大学金融学本科双一流专业。中共党员，连续两年获国家励志奖学金，获全国大学生数学建模竞赛省一等奖。</p>
         <p><strong>3C电子产品热爱：</strong>持有影像(微单/无人机/运动相机/Pocket)、智能家居、全品类音频等40余种3C产品，熟悉整机软硬件规格，并持续跟踪技术演进；能进行竞品拆解、参数对比、场景痛点与机会点分析。</p>
         <!-- ② 产品商业化全链条能力（总结） -->
         <p><strong>产品商业化全链条能力：</strong>能够以全局视角穿透并赋能各业务环节，具备战略与投资、产品设计与运营增长工作经验；覆盖市场研究、用户研究、竞品对标、产品定义、财务测算与运营方案制定，并以数据及用户反馈迭代策略。</p>
@@ -895,9 +919,8 @@
     </div>
     <ul class="ad-sidebar__nav-list">
       <li class="ad-sidebar__nav-item"><a class="ad-sidebar__nav-link" href="#ad-p1" data-target="ad-p1"><span class="ad-sidebar__nav-num">①</span><span>作品概览</span></a></li>
-      <li class="ad-sidebar__nav-item"><a class="ad-sidebar__nav-link" href="#ad-p2" data-target="ad-p2"><span class="ad-sidebar__nav-num">②</span><span>推导与设计</span></a></li>
-      <li class="ad-sidebar__nav-item"><a class="ad-sidebar__nav-link" href="#ad-p3" data-target="ad-p3"><span class="ad-sidebar__nav-num">③</span><span>AI 构建与约束</span></a></li>
-      <li class="ad-sidebar__nav-item"><a class="ad-sidebar__nav-link" href="#ad-p4" data-target="ad-p4"><span class="ad-sidebar__nav-num">④</span><span>需求分析文档</span></a></li>
+      <li class="ad-sidebar__nav-item"><a class="ad-sidebar__nav-link" href="#ad-p2" data-target="ad-p2"><span class="ad-sidebar__nav-num">②</span><span>AI 的架构设计</span></a></li>
+      <li class="ad-sidebar__nav-item"><a class="ad-sidebar__nav-link" href="#ad-p3" data-target="ad-p3"><span class="ad-sidebar__nav-num">③</span><span>需求分析文档</span></a></li>
     </ul>
     <div class="ad-sidebar__foot">
       <div class="ad-sidebar__foot-label">Full Report</div>
@@ -936,7 +959,7 @@
 
         <div class="ad-cta-row">
           <a class="ad-cta" data-wp href="../../NEW%20IDEA/output/rayneo/modify1/index.html" target="_blank" rel="noopener">打开完整白皮书 <span class="ad-cta__arrow">→</span></a>
-          <span class="ad-cta-note">左侧导航切换四页简介。</span>
+          <span class="ad-cta-note">左侧导航切换三页简介。</span>
         </div>
       </div>
     </section>
@@ -944,239 +967,110 @@
     <!-- 02 -->
     <section class="ad-page ad-page--tinted ad-reveal" id="ad-p2">
       <div class="ad-page__inner">
-        <span class="ad-eyebrow">Derivation · From Signal To PRD</span>
+        <span class="ad-eyebrow">AI System Architecture · From Signal To Delivery</span>
         <header class="ad-page__header">
           <span class="ad-page__num">②</span>
-          <h2 class="ad-page__title">需求推导</h2>
-          <span class="ad-page__title-en">Discovery To Delivery</span>
+          <h2 class="ad-page__title">AI 的架构设计</h2>
+          <span class="ad-page__title-en">System Architecture Design</span>
         </header>
-        <p class="ad-lede">产品创新New Idea分六步进行需求收敛，最终五个专家从十个维度加权打分排序出 TOP5 创新需求，固化数据采集、需求逻辑推理与可视化前端界面组件，各环节均由标准化规则保障产出质量与结果稳定性。</p>
 
-        <div class="ad-flow">
-          <div class="ad-flow__step"><div class="ad-flow__no">STEP ①</div><div class="ad-flow__name">前端数据收集</div><div class="ad-flow__desc">定向抓取官方参数、行业报告与社区信号，收集行业技术趋势、跨生态解决方案。</div></div>
-          <div class="ad-flow__step"><div class="ad-flow__no">STEP ②</div><div class="ad-flow__name">用户声音</div><div class="ad-flow__desc">收集与提炼真实用户痛点与场景需求，每条数据附真实来源及渠道、日期，subagent核验数据源确保真实可靠。</div></div>
-          <div class="ad-flow__step"><div class="ad-flow__no">STEP ③</div><div class="ad-flow__name">竞品分析</div><div class="ad-flow__desc">收集近 12 个月产品创新动作，映射当前公司产品功能缺口。</div></div>
-          <div class="ad-flow__step"><div class="ad-flow__no">STEP ④</div><div class="ad-flow__name">需求收敛</div><div class="ad-flow__desc">收敛聚合多维度证据支撑的场景痛点及解决方案、剔除伪需求，形成需求池。</div></div>
-          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑤</div><div class="ad-flow__name">需求排序</div><div class="ad-flow__desc">产品、市场投资、用户、硬件、创新专家对应维度加权评分，给出对应打分证据原因并全程可追溯。</div></div>
-          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑥</div><div class="ad-flow__name">PRD与GTM 策略</div><div class="ad-flow__desc">依据核验后的真实数据产出PRD并排布上市节奏、定价与渠道，配量化指标。</div></div>
+        <p class="ad-lede">设定公司后，系统采集对应产品线的公开数据形成证据池，提炼并收敛场景与痛点，推导创新需求，并输出白皮书、PRD 与 GTM 策略。以雷鸟创新 RayNeo 为首例交付。</p>
+        <p class="ad-detail">系统流程分为五步，各流程由不同能力的 worker agent 承担，每步只开放对应工具与产物权限。</p>
+        <div class="ad-flow ad-flow--5">
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ①</div><div class="ad-flow__name">数据采集</div><div class="ad-flow__desc">定向采集公开信号，建立可溯源证据池。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ②</div><div class="ad-flow__name">产品定义</div><div class="ad-flow__desc">从证据推导场景与痛点，收敛为需求。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ③</div><div class="ad-flow__name">专家评审</div><div class="ad-flow__desc">判断成立性与优先级，产出排序结果。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ④</div><div class="ad-flow__name">材料撰写</div><div class="ad-flow__desc">生成 PRD、GTM 与白皮书等可执行材料。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑤</div><div class="ad-flow__name">产物发布</div><div class="ad-flow__desc">闸门检查通过后发布，换公司只替换数据。</div></div>
+        </div>
+        <p class="ad-note">执行采用 plan → test → implement → review → verify → remember → improve 的有界循环：每轮绑定输入快照、当前步骤和退出条件；失败中断并修复，不连续重跑。</p>
+
+        <h3 class="ad-subhead">四层架构</h3>
+        <div class="ad-arch">
+          <div class="ad-arch__cell"><div class="ad-arch__no">感知层</div><div class="ad-arch__name">数据采集与核验</div><div class="ad-arch__desc">公开信源 → 信号卡、证据池<b>唯一接触外部的环节，每条信号保留来源、日期与摘要。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">推理层</div><div class="ad-arch__name">需求推导与专家评审</div><div class="ad-arch__desc">证据池 → 已验证需求、评分排序<b>按场景、痛点、缺口、需求逐级收敛，结论绑定证据。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">行动层</div><div class="ad-arch__name">产物撰写与发布</div><div class="ad-arch__desc">需求 → 白皮书、PRD、GTM<b>证据为唯一真源，数据注入模板，换公司只替换数据。</b></div></div>
+          <div class="ad-arch__cell"><div class="ad-arch__no">记忆层</div><div class="ad-arch__name">资产沉淀</div><div class="ad-arch__desc">数据、规范、闸门、基线<b>事实唯一来源，同类错误写成检查加入发布校验。</b></div></div>
         </div>
 
-        <h3 class="ad-subhead">需求推导</h3>
+        <h3 class="ad-subhead">感知层 · 证据采集与核验</h3>
+        <p class="ad-detail">信号分三层来源：用户创造、品类演进、相邻生态；信源置信度分三级：L1 官方、L2 专业媒体与行业研究、L3 社区评价。采集渠道分六类：用户声音、竞品验证、行业验证、趋势信号、跨行业解决方案参考、生态概念。采集窗口为近 12 个月，每条信号落盘为信号卡，必须包含来源渠道、链接、日期、摘要，缺项不进入推理层。</p>
+
+        <h3 class="ad-subhead">推理层 · 需求推导与评分</h3>
+        <p class="ad-detail">推理层从证据池出发，按十个步骤推导需求，先收敛判断需求成立，再排序优先级。</p>
+        <div class="ad-flow ad-flow--5">
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ①</div><div class="ad-flow__name">输入信号</div><div class="ad-flow__desc">证据池信号进入推导链。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ②</div><div class="ad-flow__name">用户真实性</div><div class="ad-flow__desc">核验来源真实性，剔除伪需求。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ③</div><div class="ad-flow__name">场景收敛</div><div class="ad-flow__desc">收敛用户画像、环境与触发条件。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ④</div><div class="ad-flow__name">工程可达</div><div class="ad-flow__desc">判断器件、算力、协议可采购，估算 BOM。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑤</div><div class="ad-flow__name">概念方向</div><div class="ad-flow__desc">生成方向，跨域概念先过迁移三问。</div></div>
+        </div>
+        <div class="ad-flow ad-flow--5">
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑥</div><div class="ad-flow__name">机会窗口</div><div class="ad-flow__desc">按新颖度、场景强度、可实现度、生态推力判断。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑦</div><div class="ad-flow__name">多源验证</div><div class="ad-flow__desc">证据数量按结论强度配置。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑧</div><div class="ad-flow__name">优先级排序</div><div class="ad-flow__desc">按五角色十维模型排序。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑨</div><div class="ad-flow__name">综合评分</div><div class="ad-flow__desc">按综合分划定优先档。</div></div>
+          <div class="ad-flow__step"><div class="ad-flow__no">STEP ⑩</div><div class="ad-flow__name">立项交付</div><div class="ad-flow__desc">收敛为 TOP5，按证据链产出 PRD 与 GTM。</div></div>
+        </div>
         <div class="ad-rows">
-          <div class="ad-row"><div class="ad-row__no">成立判定</div><div class="ad-row__body">品类前沿性、用户需求性、工程可落地性三项为必要条件。</div></div>
-          <div class="ad-row"><div class="ad-row__no">优先级判定</div><div class="ad-row__body">五位专家各评负责维度，十维加权合计 100 分。创新程度、市场机会、痛点强度各 15 分居前。创新程度重点看是否解锁此前不成立的场景或改变关键机制、人群是否具体、痛点能否核实。综合分 90 以上进优先档，75 至 90 进功能需求清单，60 至 75 进观察池，60 以下不录入。</div></div>
-          <div class="ad-row"><div class="ad-row__no">立项交付</div><div class="ad-row__body">优先功能结合证据链推导输出产品需求文档与市场上市策略。</div></div>
+          <div class="ad-row"><div class="ad-row__no">迁移三问</div><div class="ad-row__body">寻找跨生态解决方案迁移时推导以下三个步骤，问题同构指源概念解决的底层问题在目标品类是否同样存在；承接条件指传感、算力、供电、形态、入口与协议是否具备，缺项写明取得时间；用户代价指新增价格、学习成本与额外设备是否小于场景收益。三问通过才进入机会窗口。</div></div>
+          <div class="ad-row"><div class="ad-row__no">候选裁决</div><div class="ad-row__body">候选产生前先过公司已有能力 Hook，命中即阻断；再由 AI 裁判对照黄金用例，判断创新门槛、对应人群与基数、可行性、机制变化和公司承接。裁判须输出理由、案例编号与结论，提示词版本化。</div></div>
+          <div class="ad-row"><div class="ad-row__no">十维权重</div><div class="ad-row__body">排序门使用五角色十维模型。创新官评价创新维度，另有产品、市场、用户、硬件四专家独立评分。十维权重合计 100：市场、痛点各 15，趋势 12，技术、壁垒、单位经济、体验各 10，战略 8，风险与创新各 5。</div></div>
+          <div class="ad-row"><div class="ad-row__no">立项分档</div><div class="ad-row__body">专家输入包冻结且互相不可见，禁止自评。90 分及以上进入最多 6 席优先档，再收敛为 TOP5 立项交付；75 分以上、90 分以下进入功能清单；60 至 75 分进入观察池；60 分以下归档。</div></div>
+          <div class="ad-row"><div class="ad-row__no">一票否决</div><div class="ad-row__body">关键器件无采购路径、体验不可接受、合规不可绕过，任一命中一票否决。</div></div>
         </div>
 
-        <h3 class="ad-subhead">四种产物</h3>
-        <p class="ad-detail">产品需求与市场上市策略由真实数据分析生成，对应分析、指标与排期均能回溯到对应的采集来源。</p>
-        <div class="ad-grid ad-grid--4">
-          <div class="ad-card"><div class="ad-card__no">①</div><div class="ad-card__title">创新机会网页报告</div><p class="ad-card__text">需求分析、功能清单与证据来源，单文件交付并发布公网。</p></div>
-          <div class="ad-card"><div class="ad-card__no">②</div><div class="ad-card__title">产品需求文档</div><p class="ad-card__text">背景、用户、场景、方案、指标、风险、排期、评分、证据共九节。</p></div>
-          <div class="ad-card"><div class="ad-card__no">③</div><div class="ad-card__title">市场上市策略</div><p class="ad-card__text">市场测算、定价、渠道、节奏、指标与风险共十节。</p></div>
-          <div class="ad-card ad-card--accent"><div class="ad-card__no">④</div><div class="ad-card__title">数据重采样</div><p class="ad-card__text">更换公司时仅需重新采集数据源并重新推导分析，创新产品需求发现系统流程与质量标准保持固定。</p></div>
+        <h3 class="ad-subhead">行动层 · 产物撰写与发布</h3>
+        <p class="ad-detail">通过评分的需求进入行动层。证据为唯一真源，Schema 与 QA 通过后将数据注入 html 模板，换公司只替换数据。发布前执行 node harness/verify.mjs，串联二十项检查，覆盖能力核验、否定案例、业务 QA、构建、产物校验、渲染回测、黄金用例和专项闸门；任一失败即停止并寻找解决方案。</p>
+        <div class="ad-tiers">
+          <div class="ad-tier ad-tier--hard"><div class="ad-tier__no">L1 · 机器</div><div class="ad-tier__name">结构化校验</div><div class="ad-tier__who">Schema · 字段 · 引用 · 阈值</div><div class="ad-tier__text">harness 核验输出 Schema、字段约束、资源引用、阈值边界、上下文一致性与确定性冲突。</div></div>
+          <div class="ad-tier"><div class="ad-tier__no">L2 · 裁判</div><div class="ad-tier__name">内容判断</div><div class="ad-tier__who">意图匹配 · 方案量级 · 推理逻辑</div><div class="ad-tier__text">AI 裁判读取步骤约束并自检修复，对意图匹配度、方案量级与推理逻辑性判断。</div></div>
+          <div class="ad-tier"><div class="ad-tier__no">L3 · 人工</div><div class="ad-tier__name">关键确认</div><div class="ad-tier__who">Top3 需求摘要终审</div><div class="ad-tier__text">人工检查点确认 Top3 需求摘要终审确权并提出整改。</div></div>
         </div>
+        <p class="ad-note">系统按渐进式披露分层加载步骤文件及规则 specs，执行结果按 L1 / L2 / L3 三级校验。</p>
+
+        <h3 class="ad-subhead">记忆层 · 资产沉淀</h3>
+        <p class="ad-detail">事实、规范、闸门与基线集中保存，每批次评测输出日志、指标快照与判定结果滚动归档至 evals/runs，进行版本管控并持续迭代。</p>
       </div>
     </section>
 
     <!-- 03 -->
-    <section class="ad-page ad-page--tinted-2 ad-reveal" id="ad-p3">
-      <div class="ad-page__inner">
-        <span class="ad-eyebrow">AI Systems Engineering · Context, Reasoning, Guardrails, Memory</span>
-        <header class="ad-page__header">
-          <span class="ad-page__num">③</span>
-          <h2 class="ad-page__title">AI 构建思路&产出一致性约束</h2>
-          <span class="ad-page__title-en">System Architecture &amp; Constraint Engineering</span>
-        </header>
-        <p class="ad-lede">AI系统以大模型为推理内核，分四层：上下文层负责接入和核对信息，推理层把证据整理成结论，执行层生成产物并做发布前检查，记忆层保存结果供下一轮使用。三条主线：上下文只放必要信息，规则写成可执行的检查，每一步留下记录供回查。固化系统流程，目对同一批采样数据生成结果保持一致，每条结论推导过程能追到原始证据，出过的错不再重犯。</p>
-
-        <h3 class="ad-subhead">分层架构 · 每层负责什么</h3>
-        <div class="ad-arch">
-          <div class="ad-arch__cell"><div class="ad-arch__no">L1 · INGEST 上下文层</div><div class="ad-arch__name">接入并核对信息</div><div class="ad-arch__desc">按具体产品配置采集数据来源，每条信息保留来源、日期和原文，缺项不入库，以核实数据真实性；来源按官方、行业报告、社区分权威等级，关键结论要多来源交叉。输出数据采集事实，不带判断。<b>负责范围 · 唯一接触外部的环节，限定时间窗、保留来源，先有证据再下结论。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L2 · REASON 推理层</div><div class="ad-arch__name">从证据推出结论</div><div class="ad-arch__desc">按确定场景、提炼痛点、找出缺口、形成需求四步收敛，独立专家角色进行综合评审。<b>负责范围 · 每条结论标注来源，只有单一来源的内容标为假设。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L3 · ACT 执行层</div><div class="ad-arch__name">生成产物并检查</div><div class="ad-arch__desc">按固定字段生成文档和页面，缺项补全。发布前检查格式、引用、数字和证据链，关键项没过不发布。<b>负责范围 · 发布前执行可机器判断的规则，产生偏差按照要求修复。</b></div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">L4 · MEMORY 记忆层</div><div class="ad-arch__name">保存并复用结果</div><div class="ad-arch__desc">事实、规则、做法和教训分类保存，供下一轮取用；同类错误再次出现就写成检查加入发布校验。<b>负责范围 · 事实唯一来源，重跑结果一致；决定写进md约束文件。</b></div></div>
-        </div>
-        <div class="ad-boundary">
-          <div class="ad-boundary__seg"><b>采集阶段 · 结果会变</b>外部信息随检索词、时段和平台状态变化。做法是限定时间窗、多来源交叉、保留出处，输出可核对的事实，把不确定性控制在这一层。</div>
-          <div class="ad-boundary__seg ad-boundary__seg--hard"><b>事实落定之后 · 结果固定</b>同一批输入，任何时候、任何人来做，产物都一致。由检查流程和唯一信息源保证。</div>
-        </div>
-
-        <h3 class="ad-subhead">两条设计主线</h3>
-        <div class="ad-focus">
-          <div class="ad-focus__tier ad-focus__tier--core">
-            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">上下文</span><span class="ad-focus__tier-sub">有限的窗口里只放必要信息</span></div>
-            <ol class="ad-focus__list">
-              <li class="ad-focus__item"><span class="ad-focus__idx">①</span><div class="ad-focus__body"><h4 class="ad-focus__title">一处定义</h4><p class="ad-focus__text">规则、数据、页面各只在一处定义，别处引用。换服务对象只换数据，架构保持稳定。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">②</span><div class="ad-focus__body"><h4 class="ad-focus__title">按需给出</h4><p class="ad-focus__text">按步骤和关键词提供需要的规则，关键规则写在步骤开头，原理需要时再展开。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">③</span><div class="ad-focus__body"><h4 class="ad-focus__title">数据生成页面</h4><p class="ad-focus__text">页面由数据填充、结构固定，同一批数据每次生成相同结果。</p></div></li>
-            </ol>
-          </div>
-          <div class="ad-focus__tier ad-focus__tier--supp">
-            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">规则</span><span class="ad-focus__tier-sub">按判断难度交给机器、裁判或人</span></div>
-            <ol class="ad-focus__list">
-              <li class="ad-focus__item"><span class="ad-focus__idx">④</span><div class="ad-focus__body"><h4 class="ad-focus__title">写成检查</h4><p class="ad-focus__text">格式、引用、数字这类规则交给机器自动检查；内容判断交给裁判；取舍留给人确认。每条规则写明谁执行、谁裁决。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑤</span><div class="ad-focus__body"><h4 class="ad-focus__title">独立评审</h4><p class="ad-focus__text">独立角色进行评审，机器核字段、裁判判内容；不通过退回上一步。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">关键处检查</h4><p class="ad-focus__text">检查放在数据定稿、方案确认、发布前三个节点。</p></div></li>
-            </ol>
-          </div>
-        </div>
-
-        <h3 class="ad-subhead">推理机制</h3>
-        <div class="ad-designs">
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">证据决定表述</h4></div>
-            <p class="ad-design__text">结论的确定程度由最弱证据决定，避免把推测写成事实。证据可靠就写得肯定，证据不足就写得保守；来源冲突时取保守说法并写明分歧。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">统一编号</h4></div>
-            <p class="ad-design__text">同一件事从证据到产物都用同一个编号，顺着编号可以追到源头。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">分阶段推进</h4></div>
-            <p class="ad-design__text">链路切成前后相接的阶段，每阶段写清输入、处理和验收标准，上一步的输出作为下一步的输入。进入某阶段才加载该阶段规则。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">独立核对事实</h4></div>
-            <p class="ad-design__text">由单独的环节核对原文、日期和来源，核对的人不做归纳，避免自采自判。写方案前先列一遍已有能力，重复的排除。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">处理分歧</h4></div>
-            <p class="ad-design__text">证据相互矛盾时按来源、时间和独立性判断；仍无法判断的标为待核实并写明分歧。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">⑥</span><h4 class="ad-design__title">留下每轮结果</h4></div>
-            <p class="ad-design__text">结论、核对结果和版本标记存起来，作为下一轮的起点。</p>
-          </article>
-        </div>
-
-        <h3 class="ad-subhead">质量保障</h3>
-        <div class="ad-designs">
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">①</span><h4 class="ad-design__title">存结论不存对话</h4></div>
-            <p class="ad-design__text">每轮结果按事实、规则、做法、教训分类保存，每条注明来源和时间。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">②</span><h4 class="ad-design__title">记录改动原因</h4></div>
-            <p class="ad-design__text">每次改动记下触发原因、处理办法和结论，形成可追溯的记录。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">③</span><h4 class="ad-design__title">重复出错就加检查</h4></div>
-            <p class="ad-design__text">同类问题再次出现，写成检查加入发布校验，并用真实数据验证拦截有效。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">④</span><h4 class="ad-design__title">逐题比对</h4></div>
-            <p class="ad-design__text">每次改动与上一版逐题对照，有一题由通过变成不过就不发布，总分涨了也不放行。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">⑤</span><h4 class="ad-design__title">守住确认版本</h4></div>
-            <p class="ad-design__text">确认过的结论用标记固定，评审通过后重新确认；出问题退回确认版本。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">⑥</span><h4 class="ad-design__title">共用同一份内容</h4></div>
-            <p class="ad-design__text">规则集中维护，决定写进文件随改动提交，所有人读到的都是同一份。</p>
-          </article>
-        </div>
-
-        <h3 class="ad-subhead">三级检查</h3>
-        <div class="ad-tiers">
-          <div class="ad-tier ad-tier--hard"><div class="ad-tier__no">第一层 · 机器</div><div class="ad-tier__name">代码检查</div><div class="ad-tier__who">格式、结构、引用、数字</div><div class="ad-tier__text">能用代码判断的规则全部自动执行，发现问题就停止发布。</div></div>
-          <div class="ad-tier"><div class="ad-tier__no">第二层 · 裁判</div><div class="ad-tier__name">内容判断</div><div class="ad-tier__who">对照真实案例 · 独立评分</div><div class="ad-tier__text">需要读懂内容的判断由独立裁判对照真实案例裁决。</div></div>
-          <div class="ad-tier"><div class="ad-tier__no">第三层 · 人工</div><div class="ad-tier__name">关键确认</div><div class="ad-tier__who">少数节点 · 不过退回</div><div class="ad-tier__text">只在少数关键点由人确认，未通过退回上一步重做。</div></div>
-        </div>
-        <p class="ad-note">顺序固定为代码、裁判、人工。上一层没过就停下，下一层不开始。</p>
-
-        <h3 class="ad-subhead">完整流程 · 从配置到结果写回</h3>
-        <p class="ad-detail">上一步的输出作为下一步的输入，每步写清输入、判断标准和产出；交付后结果存入记录，作为下一轮的起点。</p>
-        <div class="ad-designs">
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">01</span><h4 class="ad-design__title">配置</h4></div>
-            <p class="ad-design__text">确定采集渠道、检索方式、核对规则和时间范围。换对象只换配置和数据。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">02</span><h4 class="ad-design__title">采集</h4></div>
-            <p class="ad-design__text">按渠道和时间窗采集，每条保留来源、日期和原文；剔除超期和无法核对的信息。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">03</span><h4 class="ad-design__title">核验</h4></div>
-            <p class="ad-design__text">单独核对原文、时间和来源，整理成统一格式的证据；核对与归纳分开。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">04</span><h4 class="ad-design__title">推导</h4></div>
-            <p class="ad-design__text">按确定场景、提炼痛点、找出缺口、形成需求推进。每条结论标明证据，确定程度由最弱证据决定。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">05</span><h4 class="ad-design__title">成立判定</h4></div>
-            <p class="ad-design__text">核对品类前沿性、用户真实性、工程可落地性三项条件，全部满足才进入排序。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">06</span><h4 class="ad-design__title">排序判定</h4></div>
-            <p class="ad-design__text">五类角色各评负责维度，十维加权得分超过 90 分进入优先名单。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">07</span><h4 class="ad-design__title">创新判定</h4></div>
-            <p class="ad-design__text">人群明确、规模可核实、带来新场景或改变关键做法，三项都满足才算创新。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">08</span><h4 class="ad-design__title">交付</h4></div>
-            <p class="ad-design__text">为每个需求输出产品文档和商业策略，网页报告单文件交付，字段固定。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">09</span><h4 class="ad-design__title">检查</h4></div>
-            <p class="ad-design__text">代码查格式与数字，裁判判断内容，人工确认关键点。上一层没过就停止。</p>
-          </article>
-          <article class="ad-design">
-            <div class="ad-design__head"><span class="ad-design__no">10</span><h4 class="ad-design__title">结果写回</h4></div>
-            <p class="ad-design__text">结论、核对结果和版本标记存起来，同类错误写成检查。下一轮从这里开始。</p>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 04 -->
-    <section class="ad-page ad-page--tinted ad-reveal" id="ad-p4">
+    <section class="ad-page ad-page--tinted ad-reveal" id="ad-p3">
       <div class="ad-page__inner">
         <span class="ad-eyebrow">Requirement Analysis · Product Lens</span>
         <header class="ad-page__header">
-          <span class="ad-page__num">④</span>
+          <span class="ad-page__num">③</span>
           <h2 class="ad-page__title">产品需求分析文档</h2>
           <span class="ad-page__title-en">Requirement Analysis Document</span>
         </header>
-        <p class="ad-lede">围绕以下问题分析：解决哪些用户痛点与市场需求、做成什么形态、如何度量成效、存在哪些风险；每条判断都对应可核查证据与推导链。</p>
-
-        <h3 class="ad-subhead">整体分析架构</h3>
-        <p class="ad-detail">文档依托系统四层架构撰写：感知层供给原始信号，推理层完成需求收敛与评分，行动层生成 PRD 与 GTM 文档，记忆层留存全部真源数据。</p>
-        <div class="ad-arch">
-          <div class="ad-arch__cell"><div class="ad-arch__no">输入</div><div class="ad-arch__name">四类信号</div><div class="ad-arch__desc">官方参数、行业报告、社区评价、竞品动作。经三级核验后进入推理，确保分析建立在可核查事实之上。</div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">推理</div><div class="ad-arch__name">五级收敛</div><div class="ad-arch__desc">场景锚定 → 痛点提炼 → 缺口映射 → 需求收敛 → 十维评分。每一级的推导都可回溯，所有结论均以证据为依据。</div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">产物</div><div class="ad-arch__name">PRD 与 GTM</div><div class="ad-arch__desc">PRD 九节覆盖背景至证据，GTM 十节覆盖测算至北极星。两份文档由同源数据生成，更换公司时仅需替换数据文件。</div></div>
-          <div class="ad-arch__cell"><div class="ad-arch__no">质控</div><div class="ad-arch__name">三层判定</div><div class="ad-arch__desc">成立判定（三必要条件）、优先级判定（十维加权）、人工确认（Top3）。任一不过即回上游，不向下游放行。</div></div>
-        </div>
-        <p class="ad-note">分析架构与系统工程注重信号输入、逻辑推理与产物质控环节。</p>
-
+        <p class="ad-lede">围绕以下问题分析：解决哪些用户痛点与市场需求、功能形态与边界、如何度量成效、存在哪些风险；每条判断都对应可核查证据与推导链。</p>
         <h3 class="ad-subhead">需求文档结构</h3>
-        <p class="ad-detail">文档按主次顺序组织分析内容：先论证为谁解决、为何现在做、做成什么形态（核心维度），再评估商业价值、交付风险与证据底线（支撑维度）。</p>
+        <p class="ad-detail"></p>
         <div class="ad-focus">
           <div class="ad-focus__tier ad-focus__tier--core">
-            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">核心维度</span><span class="ad-focus__tier-sub">先论证为谁、为何、做什么：决定一个机会值不值得做</span></div>
+            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">核心维度</span><span class="ad-focus__tier-sub"></span></div>
             <ol class="ad-focus__list">
-              <li class="ad-focus__item"><span class="ad-focus__idx">①</span><div class="ad-focus__body"><h4 class="ad-focus__title">用户与场景</h4><p class="ad-focus__text">锁定具体人群，避免泛化的「用户」概括，锚定真实使用场景与痛点强度、频次。需求从场景中产生，功能由需求决定。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">②</span><div class="ad-focus__body"><h4 class="ad-focus__title">机会与时机</h4><p class="ad-focus__text">判断品类趋势与窗口期，回答「为什么是现在」。以近 12 个月信号与成熟度标尺（M0–M4）定位介入时点，避免追热点。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">③</span><div class="ad-focus__body"><h4 class="ad-focus__title">需求与边界</h4><p class="ad-focus__text">界定功能范围与竞品差异，以迁移三问与伪需求清单剔除「看起来重要却站不住」的条目，明确不做什么。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">④</span><div class="ad-focus__body"><h4 class="ad-focus__title">方案与验收</h4><p class="ad-focus__text">给出方案形态与量化验收指标，按十维加权排序确定优先级。只有给出可验收指标的方案，才有资格进入立项。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">①</span><div class="ad-focus__body"><h4 class="ad-focus__title">用户与场景</h4><p class="ad-focus__text">锁定具体用户人群，锚定真实使用场景与痛点强度、频次。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">②</span><div class="ad-focus__body"><h4 class="ad-focus__title">机会与时机</h4><p class="ad-focus__text">判断品类趋势与窗口期，回答为什么现在做。以近 12 个月信号与成熟度标尺（M0–M4）定位介入时点。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">③</span><div class="ad-focus__body"><h4 class="ad-focus__title">需求与边界</h4><p class="ad-focus__text">明确界定功能范围边界，明确提升的方面。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">④</span><div class="ad-focus__body"><h4 class="ad-focus__title">方案与验收</h4><p class="ad-focus__text">给出方案形态与量化验收指标。</p></div></li>
             </ol>
           </div>
           <div class="ad-focus__tier ad-focus__tier--supp">
-            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">支撑维度</span><span class="ad-focus__tier-sub">评估商业价值、交付风险与证据底线：决定机会能否成立与可信</span></div>
+            <div class="ad-focus__tier-head"><span class="ad-focus__tier-tag">支撑维度</span><span class="ad-focus__tier-sub"></span></div>
             <ol class="ad-focus__list">
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑤</span><div class="ad-focus__body"><h4 class="ad-focus__title">商业可行性</h4><p class="ad-focus__text">核算单位经济与定价空间，衔接 GTM 的上市节奏与渠道。创新的最终价值需要落到可成立的商业模型上，本维度即为此提供量化依据。</p></div></li>
-              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">风险与排期</h4><p class="ad-focus__text">评估技术可行性、关键依赖与里程碑，标注一票否决项。立项阶段即前置暴露不确定性，避免交付后返工。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">⑤</span><div class="ad-focus__body"><h4 class="ad-focus__title">商业可行性</h4><p class="ad-focus__text">创新的最终价值需要形成可成立的商业模型，核算单位经济与定价空间，衔接 GTM 的上市节奏与渠道。</p></div></li>
+              <li class="ad-focus__item"><span class="ad-focus__idx">⑥</span><div class="ad-focus__body"><h4 class="ad-focus__title">风险与排期</h4><p class="ad-focus__text">评估技术可行性、关键依赖与里程碑，标注一票否决项。</p></div></li>
               <li class="ad-focus__item"><span class="ad-focus__idx">⑦</span><div class="ad-focus__body"><h4 class="ad-focus__title">证据与可追溯</h4><p class="ad-focus__text">每条结论对应 PRD 九节与 GTM 十节，评分依据与来源链接全程留痕，形成可被复核的证据链。</p></div></li>
             </ol>
           </div>
         </div>
-      </div>
+
+        <h3 class="ad-subhead">产物结构</h3>
+        <div class="ad-rows">
+          <div class="ad-row"><div class="ad-row__no">PRD 九节</div><div class="ad-row__body">背景、用户、场景、方案、指标、风险、排期、评分、证据。从问题定义到验收标准，回答做成什么、怎么算成功。</div></div>
+          <div class="ad-row"><div class="ad-row__no">GTM 十节</div><div class="ad-row__body">市场测算、目标客户、定价、渠道、节奏、营销、指标、风险、首批用户、北极星指标。回答卖给谁、怎么卖、怎么衡量。</div></div>
+        </div>
     </section>
 
     <footer class="ad-end">
@@ -1223,7 +1117,7 @@
   }
 
   /* 白皮书链接唯一替换点 */
-  var WHITEPAPER = '../../NEW%20IDEA/output/rayneo/modify1/index.html';
+  var WHITEPAPER = 'https://trinitytingchuan-alt.github.io/3C-reserch/rayneo/index.html';
   document.querySelectorAll('[data-wp]').forEach(function(a){
     var hash = (a.getAttribute('href') || '').split('#')[1];
     a.setAttribute('href', hash ? WHITEPAPER + '#' + hash : WHITEPAPER);
@@ -1910,5 +1804,27 @@
 })();
 </script>
 
+
+<a class="ai-float-cta" href="https://trinitytingchuan-alt.github.io/3C-reserch/rayneo/index.html" target="_blank" rel="noopener" title="打开完整作品" aria-label="打开完整作品">
+  <span class="ai-float-cta__glass">
+    <span class="ai-float-cta__txt">打开完整作品</span>
+  </span>
+</a>
+
+<script>
+(function(){
+  var cta = document.querySelector('.ai-float-cta');
+  var stage = document.getElementById('stage-ai');
+  if (!cta || !stage) return;
+  function toggle(){
+    var r = stage.getBoundingClientRect();
+    var on = r.top < window.innerHeight * 0.72 && r.bottom > window.innerHeight * 0.28;
+    cta.classList.toggle('is-on', on);
+  }
+  window.addEventListener('scroll', toggle, {passive:true});
+  window.addEventListener('resize', toggle);
+  toggle();
+})();
+</script>
 </body>
 </html>
